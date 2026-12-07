@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#040b14" />
+  <meta name="theme-color" content="#020617" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>獵人系統｜SYSTEM HUD</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -18,7 +17,7 @@
       --neon-cyan: #00e5ff;
       --neon-blue: #0077ff;
       --neon-gold: #fbbf24;
-      --hud-bg: rgba(7, 17, 32, 0.74);
+      --hud-bg: rgba(5, 13, 28, 0.78);
       --hud-border: rgba(0, 229, 255, 0.45);
       --overlay-opacity: 0.78;
     }
@@ -30,7 +29,7 @@
 
     body {
       font-family: 'Inter', 'Noto Sans TC', sans-serif;
-      background-color: #030811;
+      background-color: #020617;
       color: #e2f1ff;
       margin: 0;
       padding: 0;
@@ -52,7 +51,7 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      background-image: radial-gradient(circle at 50% 15%, #0c2442 0%, #040b14 65%, #02050a 100%);
+      background-image: radial-gradient(circle at 50% 15%, #0c2442 0%, #020617 68%, #01030a 100%);
       transition: background-image 0.3s ease;
     }
 
@@ -60,7 +59,7 @@
       position: fixed;
       inset: 0;
       z-index: -2;
-      background: rgba(3, 9, 19, var(--overlay-opacity));
+      background: rgba(2, 6, 23, var(--overlay-opacity));
       transition: background 0.15s ease;
     }
 
@@ -71,8 +70,8 @@
       z-index: -1;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.045) 1px, transparent 1px);
       background-size: 28px 28px;
     }
 
@@ -88,7 +87,7 @@
         transparent 1px,
         transparent 3px
       );
-      opacity: 0.42;
+      opacity: 0.4;
     }
 
     /* 系統毛玻璃視窗面板 */
@@ -128,11 +127,12 @@
       border-bottom-right-radius: 12px;
     }
 
+    /* 發光文字與脈衝動畫 */
     .glow-text {
       text-shadow: 0 0 10px rgba(0, 229, 255, 0.75), 0 0 22px rgba(0, 119, 255, 0.45);
     }
     .glow-gold {
-      text-shadow: 0 0 10px rgba(251, 191, 36, 0.85), 0 0 20px rgba(245, 158, 11, 0.45);
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.8), 0 0 20px rgba(245, 158, 11, 0.45);
     }
 
     @keyframes pulseBorder {
@@ -141,20 +141,6 @@
     }
     .pulse-hud {
       animation: pulseBorder 3.2s infinite ease-in-out;
-    }
-
-    @keyframes pulseGoldBorder {
-      0%, 100% {
-        border-color: rgba(251, 191, 36, 0.7);
-        box-shadow: 0 0 14px rgba(251, 191, 36, 0.25), inset 0 0 12px rgba(251, 191, 36, 0.08);
-      }
-      50% {
-        border-color: rgba(253, 224, 71, 1);
-        box-shadow: 0 0 26px rgba(251, 191, 36, 0.55), inset 0 0 18px rgba(251, 191, 36, 0.18);
-      }
-    }
-    .pulse-gold {
-      animation: pulseGoldBorder 2.2s infinite ease-in-out;
     }
 
     /* 經驗值條光澤掃過動畫 */
@@ -187,11 +173,12 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: linear-gradient(180deg, rgba(0, 229, 255, 0.85) 0%, rgba(0, 119, 255, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(0, 229, 255, 0.88) 0%, rgba(0, 119, 255, 0.94) 100%);
       box-shadow: 0 -4px 14px rgba(0, 229, 255, 0.7);
       transition: height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
+    /* 任務勾選列 */
     .quest-item {
       transition: all 0.2s ease;
     }
@@ -199,11 +186,13 @@
       transform: scale(0.99);
     }
 
+    /* 里程碑/晉升達標金色微光 */
     .milestone-cleared-panel {
-      border-color: rgba(251, 191, 36, 0.65);
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.2), inset 0 0 14px rgba(251, 191, 36, 0.08);
+      border-color: rgba(251, 191, 36, 0.72) !important;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.24), inset 0 0 14px rgba(251, 191, 36, 0.08) !important;
     }
 
+    /* 隱藏捲軸 */
     ::-webkit-scrollbar {
       width: 4px;
       height: 4px;
@@ -212,7 +201,7 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(0, 229, 255, 0.3);
+      background: rgba(0, 229, 255, 0.35);
       border-radius: 9999px;
     }
   </style>
@@ -225,32 +214,34 @@
   <div class="scanlines"></div>
 
   <!-- 頂部系統狀態列 -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#030913]/85 border-b border-cyan-500/30 px-4 py-3">
-    <div class="max-w-[480px] mx-auto flex items-center justify-between">
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#020617]/85 border-b border-cyan-500/30 px-4 py-3">
+    <div class="max-w-lg mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-7 h-7 rounded-md border border-cyan-400 bg-cyan-500/15 flex items-center justify-center shadow-[0_0_10px_rgba(0,229,255,0.45)]">
           <span class="text-cyan-300 font-black text-sm">!</span>
         </div>
         <div>
-          <div class="text-[10px] font-hud tracking-widest text-cyan-400 uppercase">SYSTEM INTERFACE</div>
+          <div class="text-[10px] font-hud tracking-widest text-cyan-400 uppercase">SYSTEM HUD v2.5</div>
           <h1 class="text-sm font-bold tracking-wide text-white flex items-center gap-1.5">
-            獵人系統面板
+            獵人成長系統
             <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           </h1>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <button onclick="openSettingsModal()" class="p-2.5 rounded-lg border border-cyan-500/40 bg-cyan-950/50 text-cyan-200 hover:bg-cyan-900/60 active:scale-95 transition flex items-center gap-1.5 text-xs font-medium" aria-label="設定與桌布">
-          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-cyan-400"></i>
+        <button onclick="openSettingsModal()" class="p-2.5 rounded-lg border border-cyan-500/40 bg-cyan-950/55 text-cyan-200 hover:bg-cyan-900/60 active:scale-95 transition flex items-center gap-1.5 text-xs font-medium" aria-label="設定與桌布">
+          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
           <span>桌布 / 備份</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 主內容容器 (Samsung S25 最佳化 480px) -->
-  <main class="max-w-[480px] mx-auto px-4 pt-4 space-y-4">
+  <!-- 主內容容器 -->
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
 
     <!-- 1. 覺醒者個人資訊面板 (STATUS WINDOW) -->
     <section class="system-panel hud-corner pulse-hud p-4">
@@ -258,11 +249,16 @@
         <div class="min-w-0">
           <span class="text-[10px] font-hud text-cyan-400 tracking-widest block">STATUS WINDOW</span>
           <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-            <h2 class="text-lg font-black text-white tracking-wide">覺醒者</h2>
-            <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-cyan-500/20 border border-cyan-400/50 text-cyan-300">Rank E 獵人</span>
+            <button onclick="promptEditHunterName()" title="點擊修改獵人代號" class="text-lg font-black text-white tracking-wide hover:text-cyan-300 transition flex items-center gap-1">
+              <span id="hud-hunter-name">覺醒者</span>
+              <svg class="w-3.5 h-3.5 text-cyan-400/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </button>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-cyan-500/20 border border-cyan-400/50 text-cyan-300">E 級獵人</span>
           </div>
-          <!-- 稱號徽章切換列 -->
-          <div id="unlocked-titles-bar" class="flex flex-wrap items-center gap-1 mt-1.5"></div>
+          <!-- 可點擊切換的稱號徽章列 -->
+          <div id="unlocked-titles-bar" class="flex flex-wrap items-center gap-1.5 mt-2"></div>
         </div>
         <div class="text-right shrink-0">
           <div class="text-[11px] text-cyan-300/80">等級 LEVEL</div>
@@ -282,16 +278,16 @@
       </div>
 
       <!-- 未分配點數提示條 -->
-      <div id="points-banner" class="mb-3 px-3 py-2 rounded-lg border border-amber-400/50 bg-amber-500/15 flex items-center justify-between hidden">
+      <div id="points-banner" class="mb-3 px-3 py-2 rounded-lg border border-amber-400/55 bg-amber-500/15 flex items-center justify-between hidden">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-          <span class="text-xs font-bold text-amber-300">持有未分配屬性點數：</span>
+          <span class="text-xs font-bold text-amber-300">持有可用點數（點擊屬性 + 分配）：</span>
         </div>
         <span id="hud-points" class="font-hud text-base font-black text-amber-300 glow-gold">0 PT</span>
       </div>
 
       <!-- 基礎三圍屬性 -->
-      <div class="grid grid-cols-3 gap-2.5 mb-4">
+      <div class="grid grid-cols-3 gap-2.5 mb-3.5">
         <!-- STR -->
         <div class="bg-slate-950/65 border border-cyan-500/30 rounded-lg p-2.5 flex flex-col items-center justify-between">
           <span class="text-[11px] text-cyan-300/80 font-medium">力量 STR</span>
@@ -328,17 +324,17 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <div class="text-[11px] text-cyan-300/80 flex items-center gap-1.5">
-              <span>當前負重 (體重)</span>
-              <span id="weight-diff-badge" class="text-[10px] px-1.5 py-0.2 rounded bg-cyan-900/70 text-cyan-200">基準鎖定</span>
+              <span>當前負重 (基準體重)</span>
+              <span id="weight-diff-badge" class="text-[10px] px-1.5 py-0.2 rounded bg-cyan-900/70 text-cyan-200">基準 75.4kg</span>
             </div>
             <div class="flex items-baseline gap-1 mt-0.5">
-              <span id="hud-weight-display" class="font-hud text-2xl font-black text-white">75.3</span>
+              <span id="hud-weight-display" class="font-hud text-2xl font-black text-white">75.4</span>
               <span class="text-xs text-cyan-300 font-bold">kg</span>
             </div>
           </div>
 
           <div class="flex items-center gap-1.5">
-            <input id="weight-input" type="number" step="0.1" min="30" max="250" placeholder="75.3" class="w-20 px-2.5 py-2 rounded-lg bg-slate-900 border border-cyan-500/40 text-white font-hud text-sm text-center focus:outline-none focus:border-cyan-300" />
+            <input id="weight-input" type="number" step="0.1" min="30" max="250" placeholder="75.4" class="w-20 px-2.5 py-2 rounded-lg bg-slate-900 border border-cyan-500/40 text-white font-hud text-sm text-center focus:outline-none focus:border-cyan-300" />
             <button onclick="logWeight()" class="px-3 py-2 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400 text-cyan-200 text-xs font-bold active:scale-95 transition">
               登錄
             </button>
@@ -352,38 +348,35 @@
       </div>
     </section>
 
-    <!-- 2. 中央三大主導覽分頁切換器 (MAIN HUD TABS) -->
-    <nav class="system-panel p-1.5 grid grid-cols-3 gap-1.5 sticky top-[57px] z-20 backdrop-blur-xl bg-[#040c18]/90">
-      <button id="tab-btn-daily" onclick="switchMainTab('daily')" class="py-2.5 px-2 rounded-lg text-xs font-black transition flex flex-col items-center justify-center gap-0.5 bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.25)]">
-        <span class="flex items-center gap-1"><i data-lucide="check-square" class="w-3.5 h-3.5"></i> 每日任務</span>
-        <span class="text-[9px] font-hud opacity-75">DAILY QUEST</span>
+    <!-- 2. 三大核心分頁導覽列 (MAIN NAVIGATION TABS) -->
+    <nav class="system-panel p-1.5 grid grid-cols-3 gap-1.5 sticky top-[57px] z-20 backdrop-blur-xl">
+      <button id="nav-tab-daily" onclick="switchMainTab('daily')" class="py-2.5 px-2 rounded-lg text-xs font-black transition flex flex-col items-center justify-center bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.28)]">
+        <span>⚡ 今日作戰</span>
+        <span class="text-[9px] font-normal opacity-80 mt-0.5">任務與淨化藥劑</span>
       </button>
-
-      <button id="tab-btn-milestones" onclick="switchMainTab('milestones')" class="py-2.5 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
-        <span class="flex items-center gap-1"><i data-lucide="target" class="w-3.5 h-3.5"></i> 主線目標</span>
-        <span class="text-[9px] font-hud opacity-75">MILESTONES</span>
+      <button id="nav-tab-goals" onclick="switchMainTab('goals')" class="py-2.5 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent">
+        <span>🎯 主線目標</span>
+        <span class="text-[9px] font-normal opacity-80 mt-0.5">里程碑與自訂</span>
       </button>
-
-      <button id="tab-btn-convict" onclick="switchMainTab('convict')" class="relative py-2.5 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent">
-        <span id="convict-ready-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-        <span class="flex items-center gap-1"><i data-lucide="flame" class="w-3.5 h-3.5"></i> 囚徒六藝</span>
-        <span class="text-[9px] font-hud opacity-75">SKILL TREE</span>
+      <button id="nav-tab-convict" onclick="switchMainTab('convict')" class="py-2.5 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent">
+        <span>💪 囚徒六藝</span>
+        <span class="text-[9px] font-normal opacity-80 mt-0.5">初級起點與晉升</span>
       </button>
     </nav>
 
-    <!-- ======================================================================= -->
-    <!-- 分頁 A：【每日任務 (DAILY QUEST)】                                       -->
-    <!-- ======================================================================= -->
+    <!-- =====================================================================
+         TAB 1: 今日作戰 (DAILY QUESTS & HYDRATION)
+         ===================================================================== -->
     <div id="tab-panel-daily" class="space-y-4">
-      <!-- 每日任務清單 -->
+      <!-- 每日任務模組 (DAILY QUEST) -->
       <section class="system-panel hud-corner p-4">
         <div class="flex items-center justify-between mb-3">
           <div>
             <span class="text-[10px] font-hud text-cyan-400 tracking-widest block">DAILY QUEST</span>
-            <h2 class="text-base font-black text-white">強者的基礎訓練</h2>
+            <h2 class="text-base font-black text-white">強者的日常作戰清單</h2>
           </div>
           <span id="quest-progress-badge" class="px-2.5 py-1 rounded-md text-xs font-hud font-bold bg-cyan-950/90 border border-cyan-500/40 text-cyan-300">
-            0 / 4 完成
+            0 / 3 完成
           </span>
         </div>
 
@@ -391,19 +384,48 @@
         <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/90 border border-cyan-500/30 mb-3.5">
           <button id="mode-btn-A" onclick="switchQuestMode('A')" class="py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.25)]">
             <span>模式 A：標準作戰版</span>
-            <span class="text-[10px] font-normal opacity-80">囚徒初級 + 完整訓練</span>
+            <span class="text-[10px] font-normal opacity-80">囚徒初級 + 微散步 + 心肺</span>
           </button>
           <button id="mode-btn-B" onclick="switchQuestMode('B')" class="py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent">
             <span>模式 B：低耗能保底</span>
-            <span class="text-[10px] font-normal opacity-80">10下×1組 / 飯後散步</span>
+            <span class="text-[10px] font-normal opacity-80">10×1 極簡防中斷啟動</span>
           </button>
         </div>
 
         <!-- 任務清單容器 -->
         <div id="quest-list" class="space-y-2.5"></div>
+
+        <!-- 超慢跑即時登錄快捷區（自動同步更新 20 分鐘里程碑） -->
+        <div class="mt-3.5 pt-3 border-t border-cyan-500/20 bg-slate-950/60 rounded-xl p-3 border">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-cyan-200 flex items-center gap-1.5">
+              <span>🏃 超慢跑即時戰報登錄</span>
+              <span class="text-[10px] px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300">自動更新里程碑</span>
+            </span>
+            <span id="daily-jog-best-hint" class="text-[10px] font-hud text-slate-400">最高 13:24</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 items-center">
+            <div class="flex items-center gap-1 bg-slate-900 border border-cyan-500/35 rounded-lg px-2 py-1.5">
+              <input id="daily-jog-min" type="number" min="0" max="180" placeholder="13" class="w-full bg-transparent text-white font-hud text-xs text-center focus:outline-none" />
+              <span class="text-[10px] text-slate-400 shrink-0">分</span>
+            </div>
+            <div class="flex items-center gap-1 bg-slate-900 border border-cyan-500/35 rounded-lg px-2 py-1.5">
+              <input id="daily-jog-sec" type="number" min="0" max="59" placeholder="24" class="w-full bg-transparent text-white font-hud text-xs text-center focus:outline-none" />
+              <span class="text-[10px] text-slate-400 shrink-0">秒</span>
+            </div>
+            <div class="flex items-center gap-1 bg-slate-900 border border-cyan-500/35 rounded-lg px-2 py-1.5">
+              <input id="daily-jog-bpm" type="number" min="50" max="220" placeholder="138" class="w-full bg-transparent text-white font-hud text-xs text-center focus:outline-none" />
+              <span class="text-[10px] text-slate-400 shrink-0">bpm</span>
+            </div>
+            <button onclick="logDailyJogSession()" class="py-2 px-2 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400 text-cyan-200 text-xs font-bold active:scale-95 transition">
+              登錄
+            </button>
+          </div>
+          <div id="today-jog-summary" class="mt-2 text-[11px] text-emerald-300 hidden"></div>
+        </div>
       </section>
 
-      <!-- 淨化藥劑：飲水追蹤器 (700ml × 4 杯) -->
+      <!-- 淨化藥劑：飲水追蹤器 (700ml × 4 杯 = 2800 ml) -->
       <section class="system-panel hud-corner p-4">
         <div class="flex items-center justify-between mb-2">
           <div>
@@ -412,11 +434,11 @@
           </div>
           <div class="text-right">
             <span id="water-total-text" class="font-hud text-xl font-black text-cyan-300 glow-text">0</span>
-            <span class="text-xs text-cyan-200 font-bold"> / 2000 ml</span>
+            <span class="text-xs text-cyan-200 font-bold"> / 2800 ml</span>
           </div>
         </div>
 
-        <p class="text-[11px] text-slate-300/90 mb-3">點擊水杯注入或倒出藥劑（單杯 700 ml，滿 4 杯達 2800 ml 超額充能）</p>
+        <p class="text-[11px] text-slate-300/90 mb-3">點擊水杯注入或倒出藥劑（每日基準線 <b class="text-emerald-300">2000 ml</b>，滿 4 杯達 2800 ml 超額充能）</p>
 
         <!-- 4 個水杯互動區 -->
         <div class="grid grid-cols-4 gap-2.5 mb-3">
@@ -448,7 +470,7 @@
         <!-- 微調按鈕與達標狀態 -->
         <div class="flex items-center justify-between pt-2 border-t border-cyan-500/20">
           <div id="water-status-tag" class="text-xs font-bold text-slate-400">
-            ⏳ 距離 2000 ml 目標還差 2000 ml
+            ⏳ 距離 2000 ml 基準還差 2000 ml
           </div>
           <div class="flex items-center gap-1.5">
             <button onclick="adjustWater(-100)" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-cyan-500/30 text-cyan-300 text-xs font-hud font-bold active:scale-95 transition">-100</button>
@@ -457,30 +479,17 @@
           </div>
         </div>
       </section>
-
-      <!-- 今日任務結算按鈕 -->
-      <section class="system-panel p-4 space-y-2.5">
-        <button id="btn-settle-quest" onclick="settleDailyQuest()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 border border-cyan-300 text-white font-black text-sm tracking-wide shadow-[0_0_20px_rgba(0,229,255,0.45)] active:scale-[0.98] transition flex items-center justify-center gap-2">
-          <span>⚡ 結算今日任務 (+50 EXP & 連擊+1)</span>
-        </button>
-
-        <div class="pt-0.5 flex justify-center">
-          <button onclick="confirmNewDayReset()" class="py-1.5 px-4 text-xs text-slate-400 hover:text-cyan-300 underline underline-offset-4 transition">
-            重置今日進度（開啟新的一天）
-          </button>
-        </div>
-      </section>
     </div>
 
-    <!-- ======================================================================= -->
-    <!-- 分頁 B：【主線目標與自訂任務 (MILESTONES & CUSTOM QUESTS)】               -->
-    <!-- ======================================================================= -->
-    <div id="tab-panel-milestones" class="hidden space-y-4">
+    <!-- =====================================================================
+         TAB 2: 主線目標 (MILESTONES & CUSTOM QUEST CREATOR)
+         ===================================================================== -->
+    <div id="tab-panel-goals" class="space-y-4 hidden">
       <section class="system-panel hud-corner p-4 space-y-3.5">
         <div class="flex items-center justify-between border-b border-cyan-500/20 pb-2.5">
           <div>
             <span class="text-[10px] font-hud text-cyan-400 tracking-widest block">ACTIVE MILESTONES & CUSTOM QUESTS</span>
-            <h2 class="text-base font-black text-white">主線目標與自訂任務</h2>
+            <h2 class="text-base font-black text-white">主線里程碑與自訂目標</h2>
           </div>
           <button onclick="openCustomQuestModal()" class="px-3 py-1.5 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400 text-cyan-200 text-xs font-black shadow-[0_0_12px_rgba(0,229,255,0.3)] active:scale-95 transition flex items-center gap-1">
             <span>＋ 新增自訂目標</span>
@@ -490,7 +499,7 @@
         <!-- 自訂目標動態清單容器 -->
         <div id="custom-quests-container" class="space-y-3"></div>
 
-        <!-- 里程碑 1：耐力覺醒 20 分鐘超慢跑 -->
+        <!-- 固定里程碑 1：耐力覺醒 20 分鐘超慢跑 -->
         <div id="milestone-jog-card" class="bg-slate-950/75 border border-cyan-500/35 rounded-xl p-3 space-y-2.5 transition-all">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -504,6 +513,7 @@
             </span>
           </div>
 
+          <!-- 進度條與最高紀錄 -->
           <div>
             <div class="flex justify-between items-center text-[11px] mb-1">
               <span class="text-slate-300">最高紀錄：<b id="jog-best-text" class="font-hud text-cyan-300">13 分 24 秒</b></span>
@@ -514,9 +524,10 @@
             </div>
           </div>
 
+          <!-- 登錄新超慢跑紀錄輸入區 -->
           <div class="flex items-center justify-between gap-2 pt-1">
             <div class="flex items-center gap-1 text-xs text-slate-300">
-              <span>登錄紀錄：</span>
+              <span>刷新紀錄：</span>
               <input id="jog-min-input" type="number" min="0" max="180" placeholder="分" class="w-12 px-1.5 py-1.5 rounded bg-slate-900 border border-cyan-500/40 text-white font-hud text-xs text-center focus:outline-none focus:border-cyan-300" />
               <span>分</span>
               <input id="jog-sec-input" type="number" min="0" max="59" placeholder="秒" class="w-12 px-1.5 py-1.5 rounded bg-slate-900 border border-cyan-500/40 text-white font-hud text-xs text-center focus:outline-none focus:border-cyan-300" />
@@ -527,12 +538,13 @@
             </button>
           </div>
 
+          <!-- 達成領獎按鈕（達標 20:00 後顯示） -->
           <button id="btn-claim-jog" onclick="claimJogMilestone()" class="hidden w-full py-2.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-black text-xs tracking-wide shadow-[0_0_15px_rgba(251,191,36,0.6)] active:scale-95 transition">
-            🎉 突破 20 分鐘！點擊領取 +100 EXP & 《持久戰士》
+            🎉 領取破關獎勵 (+100 EXP / +1 PT / 《持久戰士》)
           </button>
         </div>
 
-        <!-- 里程碑 2：7 日連續結界 -->
+        <!-- 固定里程碑 2：7 日連續結界 -->
         <div id="milestone-streak-card" class="bg-slate-950/75 border border-cyan-500/35 rounded-xl p-3 space-y-2.5 transition-all">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -546,105 +558,191 @@
             </span>
           </div>
 
+          <!-- 7 個發光結界節點 -->
           <div id="streak-nodes-container" class="grid grid-cols-7 gap-1.5 pt-0.5"></div>
 
+          <!-- 進度條與彈性微調控制 -->
           <div class="flex items-center justify-between gap-2 pt-1">
-            <span class="text-[11px] text-slate-400">完成每日結算自動 +1（含極簡保底/2000ml飲水）</span>
+            <span class="text-[11px] text-slate-400">每日結算自動 +1（含極簡保底/2000ml飲水）</span>
             <div class="flex items-center gap-1 shrink-0">
               <button onclick="adjustStreak(-1)" class="px-2 py-1 rounded bg-slate-900 border border-cyan-500/30 text-slate-300 text-[11px] font-hud hover:text-white active:scale-95">-1</button>
               <button onclick="adjustStreak(1)" class="px-2 py-1 rounded bg-slate-900 border border-cyan-500/30 text-cyan-300 text-[11px] font-hud hover:bg-cyan-950 active:scale-95">+1</button>
             </div>
           </div>
 
+          <!-- 達成領獎按鈕（達標 7/7 天後顯示） -->
           <button id="btn-claim-streak" onclick="claimStreakMilestone()" class="hidden w-full py-2.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-black text-xs tracking-wide shadow-[0_0_15px_rgba(251,191,36,0.6)] active:scale-95 transition">
-            🎉 7 日結界完成！點擊領取 +150 EXP & 《自律覺醒者》
+            🎉 領取破關獎勵 (+150 EXP / +1 PT / 《自律覺醒者》)
           </button>
         </div>
       </section>
     </div>
 
-    <!-- ======================================================================= -->
-    <!-- 分頁 C：【囚徒健身六藝十式進階圖鑑 (CONVICT CONDITIONING SKILL TREE)】     -->
-    <!-- ======================================================================= -->
-    <div id="tab-panel-convict" class="hidden space-y-4">
-      <section class="system-panel hud-corner p-4 space-y-3.5">
-        <div class="flex items-start justify-between gap-2 border-b border-cyan-500/25 pb-2.5">
-          <div>
-            <span class="text-[10px] font-hud text-cyan-400 tracking-widest block">CONVICT CONDITIONING｜SIX ARTS</span>
-            <h2 class="text-base font-black text-white">囚徒健身六藝進階圖鑑</h2>
-            <p class="text-[11px] text-slate-300 mt-0.5">初級打底起點（第 1 式），達成升級門檻且關節無痛即可晉升！</p>
-          </div>
-          <span id="cc-total-mastery-badge" class="shrink-0 px-2 py-1 rounded bg-cyan-950/90 border border-cyan-400/40 text-cyan-300 font-hud text-[10px] font-bold">
-            平均 第 1 式
-          </span>
-        </div>
+    <!-- =====================================================================
+         TAB 3: 囚徒健身六藝 (CONVICT CONDITIONING 6 ARTS & PROMOTION GUIDE)
+         ===================================================================== -->
+    <div id="tab-panel-convict" class="space-y-4 hidden">
 
-        <!-- 篩選切換與「晉升判定標準」折疊面板 -->
-        <div class="space-y-2.5">
-          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/90 border border-cyan-500/30">
-            <button id="cc-filter-beginner" onclick="setCcFilterMode('beginner')" class="py-2 px-2 rounded-lg text-xs font-bold transition bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_10px_rgba(0,229,255,0.2)]">
-              只看初級起點 (第1～2式)
-            </button>
-            <button id="cc-filter-all" onclick="setCcFilterMode('all')" class="py-2 px-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200 border border-transparent">
-              顯示全部 10 式進階路線
-            </button>
-          </div>
-
-          <!-- 可折疊：晉升判定標準與自我檢查清單 -->
-          <div class="rounded-xl border border-amber-400/40 bg-amber-950/20 overflow-hidden">
-            <button type="button" onclick="togglePromotionGuide()" class="w-full px-3 py-2.5 flex items-center justify-between text-left text-xs font-bold text-amber-200 hover:bg-amber-500/10 transition">
-              <span class="flex items-center gap-1.5">
-                <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
-                <span>我該怎麼知道可以晉升了？（晉升判定自我檢查清單）</span>
-              </span>
-              <i id="promo-guide-chevron" data-lucide="chevron-down" class="w-4 h-4 text-amber-300 transition-transform duration-200"></i>
-            </button>
-
-            <div id="promotion-guide-body" class="hidden px-3 pb-3 pt-1 border-t border-amber-400/20 text-[11px] text-slate-200 space-y-2 leading-relaxed">
-              <div class="p-2 rounded-lg bg-slate-950/70 border border-cyan-500/25">
-                <div class="font-bold text-cyan-300 mb-0.5">1. 硬性數字門檻（肌腱韌帶打底期）</div>
-                <p class="text-slate-300">初級招式（第 1～3 式）的升級門檻通常為 <b class="text-amber-300">3 組 × 50 下</b>（組間休 60～90 秒）。不必急著一兩週衝滿，高次數是為了強化關節韌帶，防止高階動作受傷。</p>
-              </div>
-              <div class="p-2 rounded-lg bg-slate-950/70 border border-cyan-500/25 space-y-1">
-                <div class="font-bold text-emerald-300">2. 晉升前四大自我檢查（必須全數打勾）：</div>
-                <div>✅ <b>受控慢速節奏</b>：嚴格執行「2 秒下放 → 底部停頓 1 秒 → 2 秒推/拉起」，絕不靠慣性甩動或腰部借力。</div>
-                <div>✅ <b>隔天關節零刺痛</b>：目標肌肉可微痠，但手腕、手肘、肩膀、膝蓋或下背關節處不可有刺痛或緊繃卡頓。</div>
-                <div>✅ <b>游刃有餘保留度</b>：做完第 3 組最後一下時，體感仍能「再多做 5～10 下」，而非力竭發抖才勉強擠出。</div>
-                <div>✅ <b>單項獨立晉升</b>：深蹲與伏地挺身通常進步最快，哪一項先達標就先按那一項晉升，無需六藝齊頭並進。</div>
-              </div>
+      <!-- 置頂可摺疊：晉升判定標準檢核面板 (Promotion Criteria Guide) -->
+      <section class="system-panel hud-corner p-4 border-amber-400/45">
+        <div onclick="togglePromotionGuide()" class="flex items-center justify-between cursor-pointer">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-amber-500/20 border border-amber-400/60 text-amber-300 flex items-center justify-center text-xs font-black">⚖️</span>
+            <div>
+              <span class="text-[10px] font-hud text-amber-300 tracking-widest block">PROMOTION CRITERIA GUIDE</span>
+              <h2 class="text-sm sm:text-base font-black text-white">晉升判定標準檢核面板（雙重達標才升級）</h2>
             </div>
           </div>
+          <button type="button" id="promotion-guide-toggle-btn" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-cyan-500/40 text-cyan-300 text-xs font-bold">
+            收合 ▲
+          </button>
         </div>
 
-        <!-- 六藝技能樹卡片容器 -->
-        <div id="convict-cards-container" class="space-y-3.5"></div>
+        <div id="promotion-guide-body" class="mt-3 pt-3 border-t border-cyan-500/25 space-y-3 text-xs">
+          <!-- 1. 硬性數字門檻 -->
+          <div class="bg-slate-950/75 border border-cyan-500/30 rounded-xl p-3">
+            <div class="font-black text-cyan-300 mb-1.5 flex items-center gap-1.5">
+              <span>1. 硬性數字門檻（第 1～3 式打底期）</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-center">
+              <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-700">
+                <div class="text-[10px] text-slate-400">初級標準</div>
+                <div class="font-hud font-bold text-slate-200 mt-0.5">1 組 × 10 下</div>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-900/90 border border-cyan-500/30">
+                <div class="text-[10px] text-cyan-300">中級標準</div>
+                <div class="font-hud font-bold text-cyan-200 mt-0.5">2 組 × 25 下</div>
+              </div>
+              <div class="p-2 rounded-lg bg-amber-500/15 border border-amber-400/60">
+                <div class="text-[10px] text-amber-300 font-bold">升級門檻</div>
+                <div class="font-hud font-black text-amber-300 mt-0.5">3 組 × 50 下</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">
+              組間休息約 <b class="text-slate-200">60～90 秒</b>。高次數設計是為了強化肌腱與關節韌帶，切勿急躁跳級。
+            </p>
+          </div>
+
+          <!-- 2. 體感與動作檢核清單 -->
+          <div class="bg-slate-950/75 border border-cyan-500/30 rounded-xl p-3 space-y-2">
+            <div class="font-black text-emerald-300">2. 體感與動作檢核清單（須同時滿足）</div>
+            <ul class="space-y-1.5 text-[11px] text-slate-200 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="text-cyan-400 font-bold shrink-0">✔</span>
+                <span><b class="text-cyan-200">2-1-2 慢速受控節奏：</b>下放 2 秒 → 底部停頓 1 秒 → 推/拉起 2 秒，全程無慣性甩動、無聳肩或腰部借力代償。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cyan-400 font-bold shrink-0">✔</span>
+                <span><b class="text-cyan-200">隔天關節零刺痛：</b>目標肌群可微痠，但<b>手腕、手肘、肩膀、膝蓋、下背「關節處」必須完全無刺痛與緊繃不適</b>。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cyan-400 font-bold shrink-0">✔</span>
+                <span><b class="text-cyan-200">保留 5～10 下餘裕：</b>完成第 3 組最後一下時，仍感覺「其實還能再多做 5～10 下」，而非力竭發抖硬撐。</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 3. 六藝獨立晉升原則 -->
+          <div class="px-3 py-2 rounded-lg bg-cyan-950/50 border border-cyan-500/30 text-[11px] text-cyan-200">
+            💡 <b>六藝獨立晉升原則：</b>六項動作進度各自獨立，哪一項先達成「升級門檻 + 動作無痛標準」，就單獨按下該項的「晉升下一式」（立即獲得 <b>+100 EXP & +1 自由屬性點數</b>）。
+          </div>
+        </div>
+      </section>
+
+      <!-- 六藝進階技能樹主區塊 -->
+      <section class="system-panel hud-corner p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/25 pb-2.5">
+          <div>
+            <span class="text-[10px] font-hud text-cyan-400 tracking-widest block">CONVICT CONDITIONING // SIX ARTS</span>
+            <h2 class="text-base font-black text-white">囚徒健身六藝十式進階圖鑑</h2>
+          </div>
+
+          <!-- 篩選切換開關 -->
+          <div class="flex items-center gap-1 p-1 rounded-lg bg-slate-950/90 border border-cyan-500/35">
+            <button id="cc-filter-current" onclick="setConvictFilter('current')" class="px-2.5 py-1 rounded text-[11px] font-bold bg-cyan-500/25 border border-cyan-400 text-cyan-200 transition">
+              當前修煉式
+            </button>
+            <button id="cc-filter-all" onclick="setConvictFilter('all')" class="px-2.5 py-1 rounded text-[11px] font-bold text-slate-400 hover:text-slate-200 border border-transparent transition">
+              全 10 式圖鑑
+            </button>
+          </div>
+        </div>
+
+        <!-- 六藝卡片動態容器 -->
+        <div id="convict-arts-container" class="space-y-3.5"></div>
       </section>
     </div>
 
-    <!-- ======================================================================= -->
-    <!-- 底部全局同步戰報操作區 (始终顯示，方便一鍵回報 Gemini)                      -->
-    <!-- ======================================================================= -->
-    <section class="system-panel p-4">
-      <button onclick="copyReportToGemini()" class="w-full py-3.5 px-4 rounded-xl bg-slate-900/95 hover:bg-slate-800 border border-cyan-400/70 text-cyan-200 font-black text-xs tracking-wide shadow-[0_0_16px_rgba(0,229,255,0.25)] active:scale-[0.98] transition flex items-center justify-center gap-2">
-        <i data-lucide="clipboard-copy" class="w-4 h-4 text-cyan-400"></i>
+    <!-- =====================================================================
+         全局底部：任務結算與 Gemini 戰報同步操作區
+         ===================================================================== -->
+    <section class="system-panel p-4 space-y-2.5">
+      <button id="btn-settle-quest" onclick="settleDailyQuest()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 border border-cyan-300 text-white font-black text-sm tracking-wide shadow-[0_0_20px_rgba(0,229,255,0.45)] active:scale-[0.98] transition flex items-center justify-center gap-2">
+        <span>⚡ 結算今日任務 (+50 EXP & 連擊 +1 天)</span>
+      </button>
+
+      <button onclick="copyReportToGemini()" class="w-full py-3 px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/60 text-cyan-200 font-bold text-xs tracking-wide active:scale-[0.98] transition flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+        </svg>
         <span>一鍵複製戰報給 Gemini 系統</span>
       </button>
+
+      <div class="pt-1 flex justify-center">
+        <button onclick="confirmNewDayReset()" class="py-2 px-4 text-xs text-slate-400 hover:text-cyan-300 underline underline-offset-4 transition">
+          重置今日進度（開啟新的一天）
+        </button>
+      </div>
     </section>
 
   </main>
 
-  <!-- 任務 / 晉升達成跳窗 (QUEST / PROMOTION CLEARED MODAL) -->
+  <!-- 晉升動作檢核確認視窗 (PROMOTION CHECK MODAL) -->
+  <div id="promotion-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="system-panel hud-corner max-w-sm w-full p-5 space-y-4">
+      <div class="border-b border-amber-400/35 pb-2.5">
+        <span class="text-[10px] font-hud text-amber-300 tracking-widest">PROMOTION VERIFICATION</span>
+        <h3 id="promo-modal-title" class="text-base font-black text-white mt-0.5">晉升檢核確認</h3>
+      </div>
+
+      <p id="promo-modal-desc" class="text-xs text-slate-200 leading-relaxed">
+        確認全程採用 <b class="text-cyan-300">2-1-2 慢速受控節奏</b>，且隔天關節（手腕、手肘、肩膀、膝蓋、下背）<b class="text-emerald-300">零刺痛不適</b>？
+      </p>
+
+      <div class="bg-slate-950/80 border border-cyan-500/30 rounded-xl p-3 text-xs space-y-1.5">
+        <div class="flex justify-between">
+          <span class="text-slate-400">晉升目標招式：</span>
+          <span id="promo-next-step-name" class="font-black text-cyan-300">第 2 式</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">突破系統獎勵：</span>
+          <span class="font-hud font-bold text-amber-300">+100 EXP & +1 PT</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="executeArtPromotion()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-black text-xs tracking-wide shadow-[0_0_15px_rgba(251,191,36,0.6)] active:scale-95 transition">
+          確認無痛達標，晉升！
+        </button>
+        <button onclick="closePromotionConfirmModal()" class="px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold hover:text-white">
+          再練一週
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任務達成跳窗 (QUEST CLEARED MODAL) -->
   <div id="quest-cleared-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
     <div class="system-panel hud-corner max-w-sm w-full p-5 text-center">
       <h3 id="modal-clear-title" class="text-2xl font-hud font-black text-white glow-text mb-1">QUEST CLEARED!</h3>
-      <p id="modal-clear-subtitle" class="text-sm font-bold text-cyan-200 mb-4">任務結算完成！</p>
+      <p id="modal-clear-subtitle" class="text-sm font-bold text-cyan-200 mb-4">每日任務結算完成！</p>
 
       <div class="bg-slate-950/80 border border-cyan-500/30 rounded-xl p-3.5 mb-5 space-y-2 text-left text-xs">
         <div class="flex justify-between">
           <span class="text-slate-300">獲得經驗值：</span>
           <span id="modal-reward-exp" class="font-hud font-bold text-cyan-300">+50 EXP</span>
         </div>
-        <div class="flex justify-between">
+        <div id="modal-pt-row" class="flex justify-between">
           <span class="text-slate-300">獲得能力點數：</span>
           <span id="modal-reward-pt" class="font-hud font-bold text-amber-300">+1 PT</span>
         </div>
@@ -659,22 +757,8 @@
       </div>
 
       <button onclick="closeQuestClearedModal()" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-sm tracking-wide shadow-[0_0_15px_rgba(0,229,255,0.6)] active:scale-95 transition">
-        領取獎勵並分配點數
+        確認並繼續作戰
       </button>
-    </div>
-  </div>
-
-  <!-- 囚徒六藝「全 10 式進階路線」檢視彈窗 -->
-  <div id="cc-steps-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="system-panel hud-corner max-w-md w-full p-5 space-y-3.5 max-h-[88dvh] flex flex-col">
-      <div class="flex items-center justify-between border-b border-cyan-500/30 pb-2.5 shrink-0">
-        <div>
-          <span class="text-[10px] font-hud text-cyan-400 tracking-widest">TEN-STEP PROGRESSION PATH</span>
-          <h3 id="cc-modal-title" class="text-base font-black text-white">伏地挺身｜全 10 式進階圖鑑</h3>
-        </div>
-        <button onclick="closeCcStepsModal()" class="p-2 rounded-lg text-slate-400 hover:text-white bg-slate-900 border border-slate-700">✕</button>
-      </div>
-      <div id="cc-modal-list" class="space-y-2 overflow-y-auto pr-1 flex-1 text-xs"></div>
     </div>
   </div>
 
@@ -691,11 +775,19 @@
 
       <input type="hidden" id="cq-edit-id" value="" />
 
+      <!-- 目標名稱 -->
       <div class="space-y-1">
         <label class="block text-xs font-bold text-cyan-200">1. 目標名稱 *</label>
-        <input id="cq-title" type="text" placeholder="例如：繪圖線稿完成 5 張、深蹲累計 300 下" class="w-full px-3 py-2.5 rounded-lg bg-slate-950/90 border border-cyan-500/40 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-300" />
+        <input id="cq-title" type="text" placeholder="例如：繪圖線稿完成 5 張、牆壁伏地挺身累計 300 下" class="w-full px-3 py-2.5 rounded-lg bg-slate-950/90 border border-cyan-500/40 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-300" />
       </div>
 
+      <!-- 備註說明 -->
+      <div class="space-y-1">
+        <label class="block text-xs font-bold text-cyan-200">備註說明（選填）</label>
+        <input id="cq-note" type="text" placeholder="例如：每天睡前畫 15 分鐘即可" class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-cyan-500/35 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-300" />
+      </div>
+
+      <!-- 進度模式切換 -->
       <div class="space-y-1.5">
         <label class="block text-xs font-bold text-cyan-200">2. 進度追蹤模式</label>
         <div class="grid grid-cols-2 gap-2">
@@ -708,6 +800,7 @@
         </div>
       </div>
 
+      <!-- 累計進度型專屬欄位 -->
       <div id="cq-counter-fields" class="grid grid-cols-3 gap-2 bg-slate-950/60 p-3 rounded-xl border border-cyan-500/25">
         <div>
           <label class="block text-[11px] text-slate-300 mb-1">當前進度</label>
@@ -723,6 +816,7 @@
         </div>
       </div>
 
+      <!-- 獎勵設定區 -->
       <div class="space-y-2.5 pt-1 border-t border-cyan-500/20">
         <label class="block text-xs font-bold text-amber-300">3. 破關獎勵設定</label>
 
@@ -750,7 +844,7 @@
           </div>
           <div class="col-span-3">
             <label class="block text-[11px] text-slate-300 mb-1">專屬稱號（選填）</label>
-            <input id="cq-reward-title" type="text" placeholder="例如：線稿狂魔" class="w-full px-2.5 py-2 rounded-lg bg-slate-950/90 border border-cyan-500/40 text-amber-200 text-xs placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            <input id="cq-reward-title" type="text" placeholder="例如：六藝見習生" class="w-full px-2.5 py-2 rounded-lg bg-slate-950/90 border border-cyan-500/40 text-amber-200 text-xs placeholder-slate-500 focus:outline-none focus:border-amber-400" />
           </div>
         </div>
       </div>
@@ -768,7 +862,7 @@
 
   <!-- 設定與自訂桌布 / 存檔備份抽屜視窗 -->
   <div id="settings-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="system-panel hud-corner max-w-md w-full p-5 space-y-4 max-h-[90dvh] overflow-y-auto">
+    <div class="system-panel hud-corner max-w-md w-full p-5 space-y-4 max-h-[92dvh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-cyan-500/30 pb-2.5">
         <div>
           <span class="text-[10px] font-hud text-cyan-400">CUSTOMIZATION & BACKUP</span>
@@ -777,6 +871,7 @@
         <button onclick="closeSettingsModal()" class="p-2 rounded-lg text-slate-400 hover:text-white bg-slate-900 border border-slate-700">✕</button>
       </div>
 
+      <!-- 1. 自訂背景桌布 -->
       <div class="space-y-2.5">
         <label class="block text-xs font-bold text-cyan-200">1. 自訂手機相簿背景桌布</label>
         <div class="flex items-center gap-2">
@@ -794,28 +889,35 @@
             <span class="text-slate-300">背景暗化遮罩濃度（確保文字清晰）</span>
             <span id="dimmer-value-text" class="font-hud text-cyan-300">78%</span>
           </div>
-          <input type="range" id="dimmer-slider" min="25" max="95" value="78" oninput="updateDimmerOpacity(this.value)" class="w-full accent-cyan-400 cursor-pointer" />
+          <input type="range" id="dimmer-slider" min="0" max="90" value="78" oninput="updateDimmerOpacity(this.value)" class="w-full accent-cyan-400 cursor-pointer" />
         </div>
       </div>
 
+      <!-- 2. 一鍵複製 / 貼上純文字存檔碼 -->
       <div class="space-y-2.5 pt-3 border-t border-cyan-500/25">
-        <label class="block text-xs font-bold text-cyan-200">2. 系統存檔備份 / 還原（防快取清除）</label>
+        <label class="block text-xs font-bold text-cyan-200">2. 核心狀態快照與純文字存檔備份</label>
+        <button onclick="copyCoreSnapshotOnly()" class="w-full py-2.5 px-3 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-400 text-cyan-100 text-xs font-black shadow-[0_0_10px_rgba(0,229,255,0.25)] transition">
+          ⚡ 僅複製核心狀態快照（新對話快速對齊用）
+        </button>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="exportSaveData()" class="py-2.5 px-3 rounded-lg bg-slate-900 border border-cyan-500/40 text-cyan-200 text-xs font-bold hover:bg-slate-800">
-            複製存檔代碼 (JSON)
+          <button onclick="exportTextSaveCode()" class="py-2.5 px-3 rounded-lg bg-cyan-950/80 border border-cyan-400/60 text-cyan-200 text-xs font-bold hover:bg-cyan-900/70">
+            一鍵複製純文字存檔碼
           </button>
-          <button onclick="toggleImportBox()" class="py-2.5 px-3 rounded-lg bg-slate-900 border border-cyan-500/40 text-cyan-200 text-xs font-bold hover:bg-slate-800">
-            貼上代碼還原存檔
+          <button onclick="exportSaveData()" class="py-2.5 px-3 rounded-lg bg-slate-900 border border-cyan-500/40 text-slate-200 text-xs font-bold hover:bg-slate-800">
+            複製原始 JSON 檔
           </button>
         </div>
-        <div id="import-box" class="hidden space-y-2 pt-1">
-          <textarea id="import-json-input" rows="3" placeholder="在此貼上先前備份的 JSON 存檔代碼..." class="w-full p-2.5 rounded-lg bg-slate-950 border border-cyan-500/40 text-xs text-cyan-100 focus:outline-none"></textarea>
-          <button onclick="importSaveData()" class="w-full py-2 rounded-lg bg-cyan-600 text-white text-xs font-bold">確認覆寫還原</button>
+        <div class="space-y-2 pt-1">
+          <textarea id="import-json-input" rows="3" placeholder="在此貼上先前備份的純文字存檔碼或 JSON 代碼..." class="w-full p-2.5 rounded-lg bg-slate-950 border border-cyan-500/40 text-xs text-cyan-100 focus:outline-none"></textarea>
+          <button onclick="importSaveData()" class="w-full py-2.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-black">
+            貼上代碼並覆寫還原存檔
+          </button>
         </div>
       </div>
 
+      <!-- 重置新的一天二次確認區 -->
       <div id="new-day-confirm-box" class="hidden p-3 rounded-lg bg-amber-500/15 border border-amber-400/50 space-y-2">
-        <p class="text-xs text-amber-200 font-bold">確定要開啟新的一天嗎？這將清空今日勾選的訓練項目與飲水進度，但會完整保留你的等級、EXP、屬性、體重與囚徒六藝進度。</p>
+        <p class="text-xs text-amber-200 font-bold">確定要開啟新的一天嗎？這將清空今日勾選的訓練項目與飲水進度，但會完整保留你的等級、EXP、屬性、體重紀錄與囚徒六藝進度。</p>
         <div class="flex gap-2">
           <button onclick="executeNewDayReset()" class="flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 font-black text-xs">確認重置今日進度</button>
           <button onclick="cancelNewDayReset()" class="px-3 py-2 rounded-lg bg-slate-900 text-slate-300 text-xs">取消</button>
@@ -824,140 +926,162 @@
     </div>
   </div>
 
+  <!-- 獵人代號編輯視窗 (HUNTER NAME MODAL) -->
+  <div id="hunter-name-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="system-panel hud-corner max-w-sm w-full p-5 space-y-4">
+      <div class="border-b border-cyan-500/30 pb-2.5">
+        <span class="text-[10px] font-hud text-cyan-400 tracking-widest">HUNTER IDENTITY</span>
+        <h3 class="text-base font-black text-white mt-0.5">修改覺醒者獵人代號</h3>
+      </div>
+      <input id="hunter-name-input" type="text" maxlength="16" placeholder="輸入獵人代號（例如：燄紋）" class="w-full px-3 py-2.5 rounded-lg bg-slate-950/90 border border-cyan-500/45 text-sm text-white focus:outline-none focus:border-cyan-300" />
+      <div class="flex gap-2">
+        <button onclick="saveHunterName()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs">確認修改</button>
+        <button onclick="closeHunterNameModal()" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold">取消</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 底部浮動 Toast 提示訊息 -->
-  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-950/95 border border-cyan-400 text-cyan-200 text-xs font-bold shadow-[0_0_20px_rgba(0,229,255,0.5)] opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center">
+  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-950/95 border border-cyan-400 text-cyan-200 text-xs font-bold shadow-[0_0_20px_rgba(0,229,255,0.5)] opacity-0 pointer-events-none transition-all duration-300 max-w-[92vw] text-center">
     系統提示訊息
   </div>
 
   <script>
     // ==========================================
-    // 1. 囚徒健身六藝十式完整技能樹資料庫
+    // 1. 系統核心常數與《囚徒健身》六藝十式資料庫
     // ==========================================
-    const CONVICT_SKILLS = [
+    const STORAGE_KEY = 'solo_leveling_hunter_hud_v3';
+    const WALLPAPER_KEY = 'solo_leveling_hunter_wallpaper_v1';
+
+    const CONVICT_ARTS_DB = [
       {
-        id: 'pushup',
+        id: 'pushups',
         name: '伏地挺身',
-        en: 'PUSHUPS',
-        statTag: 'STR 主修',
-        safetyNote: '',
+        enName: 'PUSHUPS',
+        targetMuscle: '胸大肌 / 三頭肌 / 前三角肌',
         steps: [
-          { step: 1, name: '牆壁伏地挺身', beg: [1, 10], int: [2, 25], upg: [3, 50], cue: '面對牆壁站立雙手推牆，全身保持筆直；2秒慢速靠近牆面 → 停1秒 → 2秒推回。' },
-          { step: 2, name: '上斜伏地挺身', beg: [1, 10], int: [2, 25], upg: [3, 40], cue: '雙手撐在約齊腰高度的穩固桌緣或櫃台，核心收緊不塌腰，手肘夾角約 45 度。' },
-          { step: 3, name: '跪姿伏地挺身', beg: [1, 10], int: [2, 20], upg: [3, 30], cue: '雙膝跪地、小腿交疊，大腿與軀幹成一直線，胸部下放至離地一個拳頭高。' },
-          { step: 4, name: '半程伏地挺身', beg: [1, 8], int: [2, 15], upg: [2, 25], cue: '標準撐地姿勢，身體下放至手肘呈 90 度（腰間可墊一顆球作高度標記）。' },
-          { step: 5, name: '標準伏地挺身', beg: [1, 5], int: [2, 10], upg: [2, 20], cue: '雙腳併攏，胸口下放至離地一拳高度，全程肩胛穩定不聳肩。' },
-          { step: 6, name: '窄距伏地挺身', beg: [1, 5], int: [2, 10], upg: [2, 20], cue: '雙手拇指與食指相觸成鑽石形，重點強化肱三頭肌與胸肌內側。' },
-          { step: 7, name: '偏重伏地挺身', beg: [1, 5], int: [2, 10], upg: [2, 20], cue: '一手撐地、另一手壓在籃球或磚塊上（每側各算），為單臂伏地挺身打底。' },
-          { step: 8, name: '單臂半程伏地挺身', beg: [1, 5], int: [2, 10], upg: [2, 20], cue: '雙腳張開保持骨盆穩定，單手撐地完成上半程推舉（每側獨立計算）。' },
-          { step: 9, name: '槓桿伏地挺身', beg: [1, 5], int: [2, 10], upg: [2, 20], cue: '主推手撐地、輔助直線外伸搭在籃球上，降低輔助側施力比例。' },
-          { step: 10, name: '終極單臂伏地挺身', beg: [1, 5], int: [2, 10], upg: [1, 100], cue: '大師級神技！單手撐地、另一手背於身後，軀幹零扭轉完成全程推舉。' }
+          { step: 1, name: '牆壁伏地挺身', beg: '1×10', int: '2×25', pro: '3×50', targetSets: 3, targetReps: 50, cue: '雙手與肩同寬撐牆，身體保持筆直，2-1-2 慢速節奏推離牆面，保護手腕與肩關節。' },
+          { step: 2, name: '上斜伏地挺身', beg: '1×10', int: '2×20', pro: '3×40', targetSets: 3, targetReps: 40, cue: '雙手撐在穩固的書桌、流理台或床沿（約半身高度），核心收緊不塌腰。' },
+          { step: 3, name: '跪姿伏地挺身', beg: '1×10', int: '2×15', pro: '3×30', targetSets: 3, targetReps: 30, cue: '雙膝著地、小腿交叉抬起，大腿與軀幹成一直線，胸部下放至距離地面約一拳。' },
+          { step: 4, name: '半伏地挺身', beg: '1×8', int: '2×15', pro: '2×25', targetSets: 2, targetReps: 25, cue: '標準伏地挺身姿勢，下放至手肘呈 90 度（約一半幅度），停頓 1 秒後推起。' },
+          { step: 5, name: '標準伏地挺身', beg: '1×5', int: '2×10', pro: '2×20', targetSets: 2, targetReps: 20, cue: '全幅度下放至胸部輕觸地面一拳高度，手肘夾角約 45 度不外擴。' },
+          { step: 6, name: '窄距伏地挺身', beg: '1×5', int: '2×10', pro: '2×20', targetSets: 2, targetReps: 20, cue: '雙手拇指與食指相觸成鑽石型，集中刺激肱三頭肌與胸肌內側。' },
+          { step: 7, name: '偏重伏地挺身', beg: '1×5', int: '2×10', pro: '2×20', targetSets: 2, targetReps: 20, cue: '一手撐地、另一手撐在籃球或厚書上，單側承受更多體重（雙側交替）。' },
+          { step: 8, name: '單臂半伏地挺身', beg: '1×5', int: '2×10', pro: '2×20', targetSets: 2, targetReps: 20, cue: '單手背在身後，另一手支撐下放一半高度，雙腳可微寬保持骨盆穩定。' },
+          { step: 9, name: '槓桿伏地挺身', beg: '1×5', int: '2×10', pro: '2×20', targetSets: 2, targetReps: 20, cue: '支撐手在胸前，輔助側手向側邊伸直搭在籃球上協助平衡。' },
+          { step: 10, name: '單臂伏地挺身', beg: '1×5', int: '2×10', pro: '2×100', targetSets: 2, targetReps: 100, cue: '大師最終式：單臂全幅度下放至下巴近地，身體不扭轉推起。' }
         ]
       },
       {
-        id: 'squat',
+        id: 'squats',
         name: '深蹲',
-        en: 'SQUATS',
-        statTag: 'STR / VIT',
-        safetyNote: '',
+        enName: 'SQUATS',
+        targetMuscle: '股四頭肌 / 臀大肌 / 膕繩肌',
         steps: [
-          { step: 1, name: '肩倒立深蹲', beg: [1, 10], int: [2, 25], upg: [3, 50], cue: '仰臥雙手托住下背將雙腿豎直朝天，屈膝下放至膝蓋輕觸額頭後慢速蹬直，零膝蓋壓力。' },
-          { step: 2, name: '折刀深蹲', beg: [1, 10], int: [2, 20], upg: [3, 40], cue: '站立俯身雙手輕扶約齊膝高的穩固椅子或矮凳，藉上肢微幅分擔重量完成全蹲。' },
-          { step: 3, name: '支撐深蹲', beg: [1, 10], int: [2, 15], upg: [3, 30], cue: '雙手輕扶面前齊腰高度的穩固物體，下蹲至大腿後側完全貼緊小腿，底部停頓 1 秒。' },
-          { step: 4, name: '半程深蹲', beg: [1, 8], int: [2, 15], upg: [2, 50], cue: '雙手前平舉不扶物，臀部後坐下蹲至大腿與地面平行，膝蓋對準腳尖方向。' },
-          { step: 5, name: '標準深蹲', beg: [1, 5], int: [2, 10], upg: [2, 30], cue: '無支撐全幅度深蹲，大腿後側緊貼小腿，腳跟全程穩踩地面不離地。' },
-          { step: 6, name: '窄距深蹲', beg: [1, 5], int: [2, 10], upg: [2, 20], cue: '雙腳內側完全併攏下蹲，大幅強化股四頭肌與踝關節活動度。' },
-          { step: 7, name: '偏重深蹲', beg: [1, 5], int: [2, 10], upg: [2, 20], cue: '一腳踩地、另一腳腳跟搭在籃球上，將 80% 體重集中於支撐腿（每側各算）。' },
-          { step: 8, name: '單腿半程深蹲', beg: [1, 5], int: [2, 10], upg: [2, 20], cue: '單腿站立、非支撐腿前伸，下蹲至支撐腿大腿與地面平行（每側獨立計算）。' },
-          { step: 9, name: '輔助單腿深蹲', beg: [1, 5], int: [2, 10], upg: [2, 20], cue: '單腿全蹲到底，僅在最低點起身瞬間單手輕按身旁物體借一點力。' },
-          { step: 10, name: '終極單腿深蹲（手槍蹲）', beg: [1, 5], int: [2, 10], upg: [2, 50], cue: '大師級神技！完全無輔助單腿全蹲到底並受控站起，雙腿肌力與平衡巔峰。' }
+          { step: 1, name: '肩倒立深蹲', beg: '1×10', int: '2×25', pro: '3×50', targetSets: 3, targetReps: 50, cue: '仰臥雙手托住下背與髖部呈肩倒立，屈膝讓膝蓋靠近額頭再垂直伸直，零膝蓋壓力喚醒下肢。' },
+          { step: 2, name: '折刀深蹲', beg: '1×10', int: '2×20', pro: '3×40', targetSets: 3, targetReps: 40, cue: '雙手扶在與膝同高的穩固椅子或矮桌上，下蹲到底部時雙手輕推輔助起身。' },
+          { step: 3, name: '支撐深蹲', beg: '1×10', int: '2×15', pro: '3×30', targetSets: 3, targetReps: 30, cue: '雙手扶穩固門框或桌緣保持垂直軀幹，全幅度深蹲至大腿後側貼小腿。' },
+          { step: 4, name: '半深蹲', beg: '1×8', int: '2×35', pro: '2×50', targetSets: 2, targetReps: 50, cue: '徒手不扶物，下蹲至大腿與地面平行（膝蓋 90 度）後穩健站起。' },
+          { step: 5, name: '標準深蹲', beg: '1×5', int: '2×10', pro: '2×30', targetSets: 2, targetReps: 30, cue: '徒手全幅度下蹲至臀部低於膝蓋，腳跟全程踩實地面、膝蓋對準腳尖。' },
+          { step: 6, name: '窄距深蹲', beg: '1×5', int: '2×10', pro: '2×20', targetSets: 2, targetReps: 20, cue: '雙腳腳跟併攏全幅度深蹲，強化股四頭肌與踝關節活動度。' },
+          { step: 7, name: '偏重深蹲', beg: '1×5', int: '2×10', pro: '2×20', targetSets: 2, targetReps: 20, cue: '一腳踩地、另一腳腳跟搭在籃球上，主要以單腿發力下蹲。' },
+          { step: 8, name: '單腿半深蹲', beg: '1×5', int: '2×10', pro: '2×20', targetSets: 2, targetReps: 20, cue: '單腿站立、另一腿向前懸空伸直，下蹲至支撐腿呈 90 度。' },
+          { step: 9, name: '輔助單腿深蹲', beg: '1×5', int: '2×10', pro: '2×20', targetSets: 2, targetReps: 20, cue: '單腿全幅度深蹲到底部，最低點可用單手輕按地面或籃球借力啟動。' },
+          { step: 10, name: '單腿深蹲', beg: '1×5', int: '2×10', pro: '2×50', targetSets: 2, targetReps: 50, cue: '大師最終式（手槍深蹲）：單腿完全控制下蹲到底部並平穩站起。' }
         ]
       },
       {
-        id: 'pullup',
+        id: 'pullups',
         name: '引體向上',
-        en: 'PULLUPS',
-        statTag: 'STR / AGI',
-        safetyNote: '居家安全適配：請使用堅固門框或穩固重型桌緣進行第 1～2 式，務必避開不穩固的懸吊點！',
+        enName: 'PULLUPS',
+        targetMuscle: '背闊肌 / 二頭肌 / 上背肌群',
+        safetyNote: '居家安全提醒：請使用穩固門框或厚實桌緣進行，務必避開不穩固的懸吊點！',
         steps: [
-          { step: 1, name: '垂直引體（門框拉背）', beg: [1, 10], int: [2, 20], upg: [3, 40], cue: '腳尖貼近門框兩側，雙手齊肩抓穩門框邊緣，身體後傾伸直手臂，再用背部發力將胸口拉回門框。' },
-          { step: 2, name: '水平引體（澳式划船）', beg: [1, 10], int: [2, 20], upg: [3, 30], cue: '鑽入極為穩固的餐桌/書桌下方，雙手反握桌緣、全身打直成平板，將胸口拉向桌面下緣。' },
-          { step: 3, name: '折刀引體', beg: [1, 10], int: [2, 15], upg: [3, 20], cue: '雙腳搭在穩固高椅上使上半身垂直懸垂，屈髖借少許下肢平衡完成垂直拉起。' },
-          { step: 4, name: '半程引體向上', beg: [1, 8], int: [2, 11], upg: [2, 15], cue: '從手肘彎曲 90 度位置開始上拉至下巴過槓，再慢速下放回 90 度。' },
-          { step: 5, name: '標準引體向上', beg: [1, 5], int: [2, 8], upg: [2, 10], cue: '完全懸垂（手肘微彎保持張力）起步，不擺盪身體將下巴拉過橫槓。' },
-          { step: 6, name: '窄距引體向上', beg: [1, 5], int: [2, 8], upg: [2, 10], cue: '雙手併攏正握或反握上拉，集中轟炸肱二頭肌與背闊肌下緣。' },
-          { step: 7, name: '偏重引體向上', beg: [1, 5], int: [2, 7], upg: [2, 9], cue: '一手握槓、另一手握住該側手腕上拉，讓單臂承擔絕大部分體重。' },
-          { step: 8, name: '單臂半程引體向上', beg: [1, 4], int: [2, 6], upg: [2, 8], cue: '單手握槓從手肘 90 度位置拉至下巴過槓，另一手背於身後（每側各算）。' },
-          { step: 9, name: '輔助單臂引體向上', beg: [1, 3], int: [2, 5], upg: [2, 7], cue: '一手握槓、另一手抓垂掛毛巾輔助，下放時盡量放開毛巾用單臂控制。' },
-          { step: 10, name: '終極單臂引體向上', beg: [1, 1], int: [2, 3], upg: [2, 6], cue: '大師級神技！單手握槓從完全懸垂拉至下巴過槓，上半身拉力的最高殿堂。' }
+          { step: 1, name: '垂直引體', beg: '1×10', int: '2×20', pro: '3×40', targetSets: 3, targetReps: 40, cue: '雙腳貼近穩固門框兩側站立，雙手抓握門框緣，身體後傾至手臂伸直，再用背部力量拉回直立。' },
+          { step: 2, name: '水平引體', beg: '1×10', int: '2×20', pro: '3×30', targetSets: 3, targetReps: 30, cue: '鑽入厚實穩固的餐桌/書桌下方，雙手反握桌緣，身體呈直線將胸口拉向桌面（務必確認桌子不會翻覆）。' },
+          { step: 3, name: '折刀引體', beg: '1×10', int: '2×15', pro: '3×20', targetSets: 3, targetReps: 20, cue: '雙腿打直架在前方高椅上減輕下肢負重，雙手抓握高處穩固橫槓將下巴拉過槓面。' },
+          { step: 4, name: '半引體', beg: '1×8', int: '2×11', pro: '2×15', targetSets: 2, targetReps: 15, cue: '手肘彎曲 90 度開始懸垂，向上拉至下巴過槓，再慢速回到 90 度。' },
+          { step: 5, name: '標準引體', beg: '1×5', int: '2×8', pro: '2×10', targetSets: 2, targetReps: 10, cue: '手臂微彎開始全幅度向上拉，肩胛骨下沉夾緊，下巴明確過槓。' },
+          { step: 6, name: '窄距引體', beg: '1×5', int: '2×8', pro: '2×10', targetSets: 2, targetReps: 10, cue: '雙手距離小於一拳寬度進行標準引體，強化二頭肌與背闊肌下緣。' },
+          { step: 7, name: '偏重引體', beg: '1×5', int: '2×7', pro: '2×9', targetSets: 2, targetReps: 9, cue: '一正握橫槓、另一手握住訓練手的手腕輔助上拉。' },
+          { step: 8, name: '單臂半引體', beg: '1×4', int: '2×6', pro: '2×8', targetSets: 2, targetReps: 8, cue: '單臂手肘呈 90 度啟動，向上拉至下巴過槓。' },
+          { step: 9, name: '輔助單臂引體', beg: '1×3', int: '2×5', pro: '2×7', targetSets: 2, targetReps: 7, cue: '單臂抓槓、另一手抓毛巾輔助前半程啟動，後半程純單臂拉起。' },
+          { step: 10, name: '單臂引體', beg: '1×1', int: '2×3', pro: '2×6', targetSets: 2, targetReps: 6, cue: '大師最終式：單手抓槓不借力甩動，平穩將下巴拉過橫槓。' }
         ]
       },
       {
-        id: 'legraise',
+        id: 'legraises',
         name: '舉腿',
-        en: 'LEG RAISES',
-        statTag: 'AGI 核心',
-        safetyNote: '居家安全適配：第 1～3 式僅需使用穩固椅子或地板瑜伽墊即可完成，無需懸吊器材。',
+        enName: 'LEG RAISES',
+        targetMuscle: '腹直肌 / 髂腰肌 / 深層核心',
+        safetyNote: '居家安全提醒：使用穩固無輪椅子邊緣進行，全程核心收緊避免下背腰椎代償！',
         steps: [
-          { step: 1, name: '坐姿屈膝', beg: [1, 10], int: [2, 25], upg: [3, 40], cue: '坐在穩固椅子前緣、雙手抓穩椅側微後傾，雙腿併攏伸直離地後，慢速屈膝拉向胸口再伸直。' },
-          { step: 2, name: '平臥抬膝', beg: [1, 10], int: [2, 20], upg: [3, 35], cue: '仰臥於地板或瑜伽墊，下背緊貼地面，屈膝 90 度將大腿拉至垂直地面後慢速下放（腳跟不觸地）。' },
-          { step: 3, name: '平臥屈舉腿', beg: [1, 10], int: [2, 15], upg: [3, 30], cue: '仰臥膝蓋微彎約 135 度固定角度，純靠下腹力量將雙腿抬至垂直地面再受控下放。' },
-          { step: 4, name: '平臥蛙舉腿', beg: [1, 8], int: [2, 15], upg: [3, 25], cue: '屈膝抬腿至頂點後將雙腿完全打直，再保持直腿慢速下放至離地一拳高度。' },
-          { step: 5, name: '平臥直舉腿', beg: [1, 5], int: [2, 10], upg: [2, 20], cue: '仰臥雙腿全程完全伸直鎖死，2 秒抬至垂直地面 → 2 秒慢速下放不碰地。' },
-          { step: 6, name: '懸垂屈膝', beg: [1, 5], int: [2, 10], upg: [2, 15], cue: '雙手懸垂於橫槓，骨盆後傾將膝蓋拉高至超過腰部水平線，杜絕慣性晃動。' },
-          { step: 7, name: '懸垂屈舉腿', beg: [1, 5], int: [2, 10], upg: [2, 15], cue: '懸垂狀態下保持膝蓋微彎 135 度，將雙腿抬至與地面平行。' },
-          { step: 8, name: '懸垂蛙舉腿', beg: [1, 5], int: [2, 10], upg: [2, 15], cue: '懸垂屈膝拉至頂點後向前踢直雙腿，再以直腿狀態慢速下放。' },
-          { step: 9, name: '懸垂半程直舉腿', beg: [1, 5], int: [2, 10], upg: [2, 15], cue: '懸垂直腿從 45 度角起步抬至與地面平行（90 度），全程核心繃緊。' },
-          { step: 10, name: '終極懸垂直舉腿', beg: [1, 5], int: [2, 10], upg: [2, 30], cue: '大師級神技！完全懸垂且雙腿筆直，緩慢將腳尖抬至觸碰頭頂橫槓。' }
+          { step: 1, name: '坐姿屈膝', beg: '1×10', int: '2×25', pro: '3×40', targetSets: 3, targetReps: 40, cue: '坐在穩固無輪椅子邊緣、雙手抓緊椅側，身體微後傾、雙腿向前伸直懸空，呼氣時屈膝將膝蓋拉向胸口。' },
+          { step: 2, name: '平臥抬膝', beg: '1×10', int: '2×20', pro: '3×35', targetSets: 3, targetReps: 35, cue: '仰臥瑜伽墊上、下背貼地，雙腿離地數公分，屈膝抬起至大腿垂直地面。' },
+          { step: 3, name: '平臥屈舉腿', beg: '1×10', int: '2×15', pro: '3×30', targetSets: 3, targetReps: 30, cue: '仰臥膝蓋微彎固定 45 度角，整條腿向上舉至垂直地面，下放時腳跟不碰地。' },
+          { step: 4, name: '平臥蛙舉腿', beg: '1×8', int: '2×15', pro: '3×25', targetSets: 3, targetReps: 25, cue: '仰臥先屈膝抬起，頂端完全伸直雙腿成垂直，再直腿慢速下放至離地一拳。' },
+          { step: 5, name: '平臥直舉腿', beg: '1×5', int: '2×10', pro: '2×20', targetSets: 2, targetReps: 20, cue: '雙腿全程完全打直，仰臥舉腿至 90 度垂直地面，下背始終緊貼墊面。' },
+          { step: 6, name: '懸垂屈膝', beg: '1×5', int: '2×10', pro: '2×15', targetSets: 2, targetReps: 15, cue: '雙手穩固懸垂，骨盆後傾捲腹將膝蓋抬高過腰際。' },
+          { step: 7, name: '懸垂屈舉腿', beg: '1×5', int: '2×10', pro: '2×15', targetSets: 2, targetReps: 15, cue: '懸垂狀態下膝蓋微彎 45 度，將雙腿抬至與地面平行。' },
+          { step: 8, name: '懸垂蛙舉腿', beg: '1×5', int: '2×10', pro: '2×15', targetSets: 2, targetReps: 15, cue: '懸垂屈膝抬至水平後向前完全伸直雙腿，再直腿慢速下放。' },
+          { step: 9, name: '懸垂半舉腿', beg: '1×5', int: '2×10', pro: '2×15', targetSets: 2, targetReps: 15, cue: '懸垂雙腿預先抬高 45 度，向上舉至與地面水平 90 度。' },
+          { step: 10, name: '懸垂舉腿', beg: '1×5', int: '2×10', pro: '2×30', targetSets: 2, targetReps: 30, cue: '大師最終式：懸垂全幅度直腿上舉至雙腳與地面平行，不靠慣性擺盪。' }
         ]
       },
       {
-        id: 'bridge',
+        id: 'bridges',
         name: '橋',
-        en: 'BRIDGES',
-        statTag: 'VIT 脊椎/後鏈',
-        safetyNote: '',
+        enName: 'BRIDGES',
+        targetMuscle: '豎脊肌 / 臀大肌 / 脊椎柔韌度',
         steps: [
-          { step: 1, name: '短橋（臀橋）', beg: [1, 10], int: [2, 25], upg: [3, 50], cue: '仰臥屈膝腳跟靠近臀部，臀肌與下背發力將骨盆頂起至膝、髖、肩成一直線，頂峰停 1 秒。' },
-          { step: 2, name: '直橋', beg: [1, 10], int: [2, 20], upg: [3, 40], cue: '坐姿雙腿前伸併攏、雙手撐於臀部兩側，挺胸推起臀部使腳跟到肩膀成一條直線。' },
-          { step: 3, name: '高低橋', beg: [1, 8], int: [2, 15], upg: [3, 30], cue: '雙手向後撐在與膝蓋同高的床緣或穩固椅面上，推起身體形成平緩拱橋，保護腰椎。' },
-          { step: 4, name: '頂橋', beg: [1, 8], int: [2, 15], upg: [2, 25], cue: '仰臥雙手撐耳側將身體推成標準拱橋，慢速下放至頭頂輕觸墊子後再次推起。' },
-          { step: 5, name: '半程橋', beg: [1, 8], int: [2, 15], upg: [2, 20], cue: '最低點頭頂不觸地（維持離地一拳高度），全程靠手臂與脊椎後鏈支撐起落。' },
-          { step: 6, name: '標準橋', beg: [1, 6], int: [2, 10], upg: [2, 15], cue: '完整標準拱橋！手掌平貼地面、手臂伸直、胸椎充分打開，臀腿與脊椎協同發力。' },
-          { step: 7, name: '下行橋', beg: [1, 3], int: [2, 6], upg: [2, 10], cue: '背對牆壁站立，雙手沿牆壁一節一節向下爬行直到雙手觸地成標準橋（不需站回）。' },
-          { step: 8, name: '上行橋', beg: [1, 2], int: [2, 4], upg: [2, 8], cue: '從地面標準橋姿勢出發，單手離地扶牆一節一節向上推回站姿。' },
-          { step: 9, name: '合橋', beg: [1, 1], int: [2, 3], upg: [2, 6], cue: '無牆壁輔助！從站姿直接向後下腰雙手觸地成標準橋（不需直接站起）。' },
-          { step: 10, name: '終極鐵板橋', beg: [1, 1], int: [2, 3], upg: [2, 30], cue: '大師級神技！站姿向後下腰成橋後，立刻推地彈起恢復直立站姿。' }
+          { step: 1, name: '短橋', beg: '1×10', int: '2×25', pro: '3×50', targetSets: 3, targetReps: 50, cue: '仰臥屈膝腳跟靠近臀部，臀部夾緊將髖部向上頂起至肩、髖、膝成一直線，保護下背無壓力。' },
+          { step: 2, name: '直橋', beg: '1×10', int: '2×20', pro: '3×40', targetSets: 3, targetReps: 40, cue: '坐姿雙腿併攏伸直，雙手撐在臀部兩側，推起髖部使身體呈反平板直線。' },
+          { step: 3, name: '高低橋', beg: '1×8', int: '2×15', pro: '3×30', targetSets: 3, targetReps: 30, cue: '雙手向後反撐在穩固床沿或椅子上，向上推起呈高拱橋姿勢。' },
+          { step: 4, name: '頂橋', beg: '1×8', int: '2×15', pro: '2×25', targetSets: 2, targetReps: 25, cue: '仰臥雙手反撐耳側，推起至頭頂輕觸墊面，逐步建立頸肩與脊椎延展力。' },
+          { step: 5, name: '半橋', beg: '1×8', int: '2×15', pro: '2×20', targetSets: 2, targetReps: 20, cue: '雙手雙腳撐地完整拱起呈半橋，胸部打開、雙臂伸直。' },
+          { step: 6, name: '標準橋', beg: '1×6', int: '2×10', pro: '2×15', targetSets: 2, targetReps: 15, cue: '從地面全幅度推起標準拱橋，再慢速有控制地落回地面。' },
+          { step: 7, name: '下行橋', beg: '1×3', int: '2×6', pro: '2×10', targetSets: 2, targetReps: 10, cue: '背對牆壁站立，雙手沿牆壁一節一節向下走至地面成標準橋。' },
+          { step: 8, name: '上行橋', beg: '1×2', int: '2×4', pro: '2×8', targetSets: 2, targetReps: 8, cue: '從標準橋姿勢雙手推牆一節一節向上走回站立。' },
+          { step: 9, name: '合橋', beg: '1×1', int: '2×3', pro: '2×6', targetSets: 2, targetReps: 6, cue: '徒手向後下腰直接落成標準橋（不扶牆）。' },
+          { step: 10, name: '鐵板橋', beg: '1×1', int: '2×3', pro: '2×10', targetSets: 2, targetReps: 10, cue: '大師最終式：向後下腰成橋後再憑核心與脊椎彈性直接彈起站立。' }
         ]
       },
       {
         id: 'handstand',
         name: '倒立撐',
-        en: 'HANDSTAND PUSHUPS',
-        statTag: 'STR / AGI 平衡',
-        safetyNote: '',
+        enName: 'HANDSTAND PUSHUPS',
+        targetMuscle: '三角肌 / 斜方肌 / 肱三頭肌',
         steps: [
-          { step: 1, name: '靠牆頂立（頭倒立保持）', beg: [1, 30], int: [1, 60], upg: [1, 120], unit: '秒', cue: '頭頂墊軟墊靠牆形成三角支撐（頭與雙手成等邊三角形），雙腳輕靠牆面保持靜態倒立（單位：秒）。' },
-          { step: 2, name: '烏鴉式（動態平衡）', beg: [1, 10], int: [1, 30], upg: [1, 60], unit: '秒', cue: '蹲姿雙手撐地、膝蓋頂在手肘外側上方，身體前傾讓雙腳離地保持平衡（單位：秒）。' },
-          { step: 3, name: '靠牆倒立（直臂保持）', beg: [1, 30], int: [1, 60], upg: [1, 120], unit: '秒', cue: '雙手距牆約 15～25 公分撐地、手臂完全伸直鎖定，腳跟靠牆維持靜態倒立（單位：秒）。' },
-          { step: 4, name: '半程靠牆倒立撐', beg: [1, 5], int: [2, 10], upg: [2, 20], cue: '靠牆直臂倒立起始，屈肘下放至頭頂下降一半高度後推回直臂。' },
-          { step: 5, name: '標準靠牆倒立撐', beg: [1, 5], int: [2, 10], upg: [2, 15], cue: '靠牆倒立全程下放至頭頂輕觸地面軟墊，再以肩部三角肌全力推起。' },
-          { step: 6, name: '窄距靠牆倒立撐', beg: [1, 5], int: [2, 9], upg: [2, 12], cue: '雙手距離縮窄至兩拇指相距僅 10 公分以內進行標準倒立撐。' },
-          { step: 7, name: '偏重靠牆倒立撐', beg: [1, 5], int: [2, 8], upg: [2, 10], cue: '一手撐地、另一手撐在籃球上完成靠牆倒立撐（每側獨立計算）。' },
-          { step: 8, name: '單臂半程靠牆倒立撐', beg: [1, 4], int: [2, 6], upg: [2, 8], cue: '單手撐地靠牆倒立，下放一半高度後單臂推起（每側各算）。' },
-          { step: 9, name: '槓桿靠牆倒立撐', beg: [1, 3], int: [2, 4], upg: [2, 6], cue: '主推手撐地、輔助直線外伸搭在籃球上完成深幅倒立推舉。' },
-          { step: 10, name: '終極單臂倒立撐', beg: [1, 1], int: [2, 2], upg: [1, 5], cue: '人類上肢推力的終極傳說！單手靠牆完成全程倒立推舉。' }
+          { step: 1, name: '靠牆頂立', beg: '30秒', int: '1分鐘', pro: '2分鐘', targetSets: 1, targetReps: 120, isTimedSec: true, cue: '雙手撐地、雙腳踩上牆壁向後走到倒立姿勢，手肘微鎖緊、核心收緊維持靜態支撐（計數單位為「秒」）。' },
+          { step: 2, name: '烏鴉式', beg: '10秒', int: '30秒', pro: '1分鐘', targetSets: 1, targetReps: 60, isTimedSec: true, cue: '蹲姿雙手撐地，將雙膝內側頂在手肘後方，重心前移讓雙腳離地平衡（計數單位為「秒」）。' },
+          { step: 3, name: '靠牆倒立', beg: '30秒', int: '1分鐘', pro: '2分鐘', targetSets: 1, targetReps: 120, isTimedSec: true, cue: '面朝外、雙手距離牆壁約 15～25 公分踢上靠牆倒立，建立完整肩部承重耐力（單位：秒）。' },
+          { step: 4, name: '半倒立撐', beg: '1×5', int: '2×10', pro: '2×20', targetSets: 2, targetReps: 20, cue: '靠牆倒立下放一半高度（頭頂距離地面約一半行程）再推起。' },
+          { step: 5, name: '標準倒立撐', beg: '1×5', int: '2×10', pro: '2×15', targetSets: 2, targetReps: 15, cue: '靠牆倒立下放至頭頂輕觸墊面，停頓 1 秒後垂直推起。' },
+          { step: 6, name: '窄距倒立撐', beg: '1×5', int: '2×9', pro: '2×12', targetSets: 2, targetReps: 12, cue: '靠牆倒立雙手拇指與食指相觸進行全幅度倒立撐。' },
+          { step: 7, name: '偏重倒立撐', beg: '1×5', int: '2×8', pro: '2×10', targetSets: 2, targetReps: 10, cue: '一手撐地、另一手撐在籃球上進行靠牆倒立撐。' },
+          { step: 8, name: '單臂半倒立撐', beg: '1×4', int: '2×6', pro: '2×8', targetSets: 2, targetReps: 8, cue: '靠牆單臂支撐下放一半行程後推起。' },
+          { step: 9, name: '槓桿倒立撐', beg: '1×3', int: '2×4', pro: '2×6', targetSets: 2, targetReps: 6, cue: '靠牆單臂主推、另一手向側邊伸直搭在籃球上協助平衡。' },
+          { step: 10, name: '單臂倒立撐', beg: '1×1', int: '2×2', pro: '2×5', targetSets: 2, targetReps: 5, cue: '大師最終式：靠牆單臂全幅度下放至頭頂近地再推起。' }
         ]
       }
     ];
 
-    // ==========================================
-    // 2. 系統核心資料結構與初始預設存檔
-    // ==========================================
-    const STORAGE_KEY = 'solo_leveling_hunter_hud_v1';
-    const WALLPAPER_KEY = 'solo_leveling_hunter_wallpaper_v1';
+    const QUEST_DEFINITIONS = {
+      A: [
+        { id: 'a1', title: '囚徒六藝初級訓練（當日對應部位 1～3 組）', sub: '維持 2-1-2 慢速受控節奏，可在「囚徒六藝」分頁登錄組數' },
+        { id: 'a2', title: '餐前＋餐後微散步（5～10 分鐘）', sub: '啟動肌肉 GLUT4 葡萄糖轉運，平抑餐後胰島素波動' },
+        { id: 'a3', title: '超慢跑或核心穩定強化（標準 12×3 節奏）', sub: '超慢跑目標 ~138 bpm 燃脂區間，或死蟲式/短橋核心穩固' }
+      ],
+      B: [
+        { id: 'b1', title: '囚徒六藝極簡啟動（任選 1 項 1 組 × 10 下）', sub: '低耗能防中斷啟動，維持神經肌肉連結即可過關' },
+        { id: 'b2', title: '飯後散步 5 分鐘', sub: '餐後輕度下肢活動，阻斷脂肪囤積' },
+        { id: 'b3', title: '工位 / 睡前微量伸展（10×1 保底）', sub: '肩頸、髖屈肌與脊椎放鬆，解除久坐緊繃' }
+      ]
+    };
 
-    // 預設狀態（繼承 Lv.1 / 200 EXP / STR 15 / 75.3kg / 雙里程碑 + 六藝第 1 式起點）
+    // 預設狀態（精準繼承燄紋最新戰績與囚徒健身第 1 式初級起點）
     const DEFAULT_STATE = {
+      hunterName: '燄紋',
       level: 1,
       exp: 200,
       maxExp: 500,
@@ -967,8 +1091,8 @@
         vit: 11,
         agi: 11
       },
-      unlockedTitles: ['《初入地下城》'],
-      equippedTitle: '《初入地下城》',
+      unlockedTitles: ['《初階覺醒者》'],
+      equippedTitle: '《初階覺醒者》',
       customQuests: [],
       milestones: {
         jogBestSec: 804, // 13分24秒 = 804秒 (目標 1200秒)
@@ -976,119 +1100,69 @@
         streakDays: 1,   // 目前 1 / 7 天
         streakClaimed: false
       },
-      convictProgress: {
-        pushup: { step: 1, sets: 1, reps: 10 },
-        squat: { step: 1, sets: 1, reps: 10 },
-        pullup: { step: 1, sets: 1, reps: 10 },
-        legraise: { step: 1, sets: 1, reps: 10 },
-        bridge: { step: 1, sets: 1, reps: 10 },
+      convictArts: {
+        pushups: { step: 1, sets: 1, reps: 10 },
+        squats: { step: 1, sets: 1, reps: 10 },
+        pullups: { step: 1, sets: 1, reps: 10 },
+        legraises: { step: 1, sets: 1, reps: 10 },
+        bridges: { step: 1, sets: 1, reps: 10 },
         handstand: { step: 1, sets: 1, reps: 30 }
       },
-      ccFilterMode: 'beginner',
-      activeMainTab: 'daily',
       currentWeight: 75.3,
       weightHistory: [
-        { date: '基準存檔', weight: 75.3 }
+        { date: '基準校準', weight: 75.3 }
       ],
       questMode: 'A',
       completedQuests: {
         A: [],
         B: []
       },
+      todayJogLog: null,
       waterMl: 0,
       settledToday: false,
+      settledDateKey: '',
       dimmerOpacity: 78
     };
 
     let state = loadState();
+    let activeMainTab = 'daily';
+    let convictFilterMode = 'beginner';
+    let promotionGuideOpen = true;
+    let pendingPromotionArtId = null;
     let deleteConfirmId = null;
     let currentModalQuestType = 'counter';
 
-    // 動態生成與囚徒六藝聯動的每日任務清單
-    function getDynamicQuestDefinitions() {
-      const cp = state.convictProgress;
-      const getStepLabel = (skillId) => {
-        const skill = CONVICT_SKILLS.find(s => s.id === skillId);
-        const prog = cp[skillId] || { step: 1, sets: 1, reps: 10 };
-        const stObj = skill.steps[prog.step - 1] || skill.steps[0];
-        const unit = stObj.unit || '下';
-        return `${skill.name}第${prog.step}式（${stObj.name}：${prog.sets}組×${prog.reps}${unit}）`;
-      };
-
-      return {
-        A: [
-          {
-            id: 'a1',
-            title: `囚徒推蹲雙藝：${getStepLabel('pushup')} ＋ ${getStepLabel('squat')}`,
-            sub: '下肢與上肢推力｜慢速 2-1-2 節奏打底'
-          },
-          {
-            id: 'a2',
-            title: `囚徒拉核雙藝：${getStepLabel('pullup')} ＋ ${getStepLabel('legraise')}`,
-            sub: '門框垂直引體 ＋ 穩固椅子坐姿屈膝（安全無懸吊）'
-          },
-          {
-            id: 'a3',
-            title: `囚徒脊椎平衡：${getStepLabel('bridge')} ＋ ${getStepLabel('handstand')}`,
-            sub: '強化後鏈脊椎彈性與肩部靜態穩定度'
-          },
-          {
-            id: 'a4',
-            title: '耐力突破：超慢跑 15~20 分鐘 / 飯前後散步累積',
-            sub: '黃金燃脂心肺區間（目標 ~138 bpm）'
-          }
-        ],
-        B: [
-          {
-            id: 'b1',
-            title: '極簡肌力：深蹲 10 下 × 1 組（或肩倒立深蹲 10 下）',
-            sub: '低耗能防中斷啟動'
-          },
-          {
-            id: 'b2',
-            title: '極簡推力：牆壁伏地挺身 10 下 × 1 組',
-            sub: '保持上肢神經連結與關節熱身'
-          },
-          {
-            id: 'b3',
-            title: '極簡核心：坐姿屈膝 10 下 或 短橋 10 下 × 1 組',
-            sub: '喚醒核心與下背肌群'
-          },
-          {
-            id: 'b4',
-            title: '輕鬆循環：飯前/飯後散步 10 分鐘（平抑血糖被動技）',
-            sub: '無痛維持代謝律動與連擊紀錄'
-          }
-        ]
-      };
-    }
-
     // ==========================================
-    // 3. 本地存檔讀寫與背景桌布處理
+    // 2. 本地存檔讀寫與背景桌布處理
     // ==========================================
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
+
+        const mergedArts = JSON.parse(JSON.stringify(DEFAULT_STATE.convictArts));
+        if (parsed.convictArts) {
+          Object.keys(mergedArts).forEach(k => {
+            if (parsed.convictArts[k]) {
+              mergedArts[k] = { ...mergedArts[k], ...parsed.convictArts[k] };
+            }
+          });
+        }
+
+        const titles = Array.isArray(parsed.unlockedTitles) && parsed.unlockedTitles.length > 0
+          ? parsed.unlockedTitles
+          : ['《初階覺醒者》'];
+
         return {
           ...DEFAULT_STATE,
           ...parsed,
           stats: { ...DEFAULT_STATE.stats, ...(parsed.stats || {}) },
-          unlockedTitles: Array.isArray(parsed.unlockedTitles) && parsed.unlockedTitles.length > 0
-            ? parsed.unlockedTitles
-            : ['《初入地下城》'],
-          equippedTitle: parsed.equippedTitle || '《初入地下城》',
+          unlockedTitles: titles,
+          equippedTitle: parsed.equippedTitle && titles.includes(parsed.equippedTitle) ? parsed.equippedTitle : titles[titles.length - 1],
           customQuests: Array.isArray(parsed.customQuests) ? parsed.customQuests : [],
           milestones: { ...DEFAULT_STATE.milestones, ...(parsed.milestones || {}) },
-          convictProgress: {
-            pushup: { ...DEFAULT_STATE.convictProgress.pushup, ...(parsed.convictProgress?.pushup || {}) },
-            squat: { ...DEFAULT_STATE.convictProgress.squat, ...(parsed.convictProgress?.squat || {}) },
-            pullup: { ...DEFAULT_STATE.convictProgress.pullup, ...(parsed.convictProgress?.pullup || {}) },
-            legraise: { ...DEFAULT_STATE.convictProgress.legraise, ...(parsed.convictProgress?.legraise || {}) },
-            bridge: { ...DEFAULT_STATE.convictProgress.bridge, ...(parsed.convictProgress?.bridge || {}) },
-            handstand: { ...DEFAULT_STATE.convictProgress.handstand, ...(parsed.convictProgress?.handstand || {}) }
-          },
+          convictArts: mergedArts,
           completedQuests: {
             A: (parsed.completedQuests && parsed.completedQuests.A) || [],
             B: (parsed.completedQuests && parsed.completedQuests.B) || []
@@ -1115,9 +1189,9 @@
         if (savedImg) {
           layer.style.backgroundImage = `url(${savedImg})`;
         } else {
-          layer.style.backgroundImage = 'radial-gradient(circle at 50% 15%, #0c2442 0%, #040b14 65%, #02050a 100%)';
+          layer.style.backgroundImage = 'radial-gradient(circle at 50% 15%, #0c2442 0%, #020617 68%, #01030a 100%)';
         }
-        updateDimmerOpacity(state.dimmerOpacity || 78, false);
+        updateDimmerOpacity(state.dimmerOpacity ?? 78, false);
       } catch (e) {
         console.error('載入桌布失敗:', e);
       }
@@ -1183,61 +1257,54 @@
     }
 
     // ==========================================
-    // 4. 分頁切換與 UI 畫面渲染邏輯
+    // 3. 畫面渲染與分頁切換邏輯
     // ==========================================
     function switchMainTab(tabName) {
-      state.activeMainTab = tabName;
-      saveState();
-
-      const tabs = ['daily', 'milestones', 'convict'];
+      activeMainTab = tabName;
+      const tabs = ['daily', 'goals', 'convict'];
       tabs.forEach(t => {
-        const btn = document.getElementById(`tab-btn-${t}`);
+        const btn = document.getElementById(`nav-tab-${t}`);
         const panel = document.getElementById(`tab-panel-${t}`);
         if (t === tabName) {
-          btn.className = 'relative py-2.5 px-2 rounded-lg text-xs font-black transition flex flex-col items-center justify-center gap-0.5 bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.25)]';
+          btn.className = 'py-2.5 px-2 rounded-lg text-xs font-black transition flex flex-col items-center justify-center bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.28)]';
           panel.classList.remove('hidden');
         } else {
-          btn.className = 'relative py-2.5 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-slate-200 border border-transparent';
+          btn.className = 'py-2.5 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent';
           panel.classList.add('hidden');
         }
       });
-
-      if (window.lucide) lucide.createIcons();
     }
 
     function renderAll() {
       renderStatusWindow();
-      renderCustomQuests();
-      renderMilestones();
-      renderConvictSkills();
       renderQuestModule();
       renderWaterTracker();
+      renderCustomQuests();
+      renderMilestones();
+      renderConvictArts();
       renderSettlementButton();
-      switchMainTab(state.activeMainTab || 'daily');
-      if (window.lucide) lucide.createIcons();
     }
 
     function renderStatusWindow() {
+      document.getElementById('hud-hunter-name').textContent = state.hunterName || '燄紋';
       document.getElementById('hud-level').textContent = `Lv. ${state.level}`;
       document.getElementById('hud-exp-text').textContent = `${state.exp} / ${state.maxExp}`;
       const expPercent = Math.min(100, Math.round((state.exp / state.maxExp) * 100));
       document.getElementById('hud-exp-bar').style.width = `${expPercent}%`;
 
-      // 已解鎖稱號徽章（可點擊切換佩戴主稱號）
+      // 稱號切換徽章列
       const titlesBar = document.getElementById('unlocked-titles-bar');
-      const titles = state.unlockedTitles || ['《初入地下城》'];
-      if (titles.length > 0 && !titles.includes(state.equippedTitle)) {
-        state.equippedTitle = titles[titles.length - 1];
-      }
+      const titles = state.unlockedTitles || ['《初階覺醒者》'];
       titlesBar.innerHTML = titles.map(title => {
         const isEquipped = state.equippedTitle === title;
-        return `<button onclick="equipTitle('${escapeHtml(title)}')" title="點擊切換佩戴主稱號" class="px-2 py-0.5 text-[11px] font-bold rounded transition active:scale-95 ${
+        return `<button onclick="equipTitle('${escapeHtml(title)}')" title="點擊切換佩戴稱號" class="px-2 py-0.5 text-[11px] font-bold rounded transition active:scale-95 ${
           isEquipped
-            ? 'bg-amber-500/30 border border-amber-300 text-amber-200 shadow-[0_0_10px_rgba(251,191,36,0.5)]'
-            : 'bg-slate-900/80 border border-amber-500/35 text-amber-300/70 hover:text-amber-200'
+            ? 'bg-amber-500/25 border border-amber-300 text-amber-200 shadow-[0_0_10px_rgba(251,191,36,0.45)]'
+            : 'bg-slate-900/80 border border-amber-500/35 text-amber-300/75 hover:text-amber-200'
         }">${isEquipped ? '★ ' : ''}${escapeHtml(title)}</button>`;
       }).join('');
 
+      // 屬性數值
       document.getElementById('stat-str').textContent = state.stats.str;
       document.getElementById('stat-vit').textContent = state.stats.vit;
       document.getElementById('stat-agi').textContent = state.stats.agi;
@@ -1254,17 +1321,69 @@
         addBtns.forEach(id => document.getElementById(id).classList.add('hidden'));
       }
 
-      document.getElementById('hud-weight-display').textContent = Number(state.currentWeight).toFixed(1);
-      document.getElementById('weight-input').placeholder = Number(state.currentWeight).toFixed(1);
+      // 體重與差值顯示
+      const curW = Number(state.currentWeight);
+      document.getElementById('hud-weight-display').textContent = curW.toFixed(1);
+      document.getElementById('weight-input').placeholder = curW.toFixed(1);
+
+      const diffBadge = document.getElementById('weight-diff-badge');
+      const diff = Math.round((curW - 75.3) * 10) / 10;
+      if (diff === 0) {
+        diffBadge.textContent = '基準 75.3kg';
+        diffBadge.className = 'text-[10px] px-1.5 py-0.2 rounded bg-cyan-900/70 text-cyan-200';
+      } else if (diff < 0) {
+        diffBadge.textContent = `較基準 ${diff.toFixed(1)}kg`;
+        diffBadge.className = 'text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 font-bold';
+      } else {
+        diffBadge.textContent = `較基準 +${diff.toFixed(1)}kg`;
+        diffBadge.className = 'text-[10px] px-1.5 py-0.2 rounded bg-amber-500/25 border border-amber-400/40 text-amber-200';
+      }
 
       const historyBar = document.getElementById('weight-history-bar');
       const recent = state.weightHistory.slice(-4);
       let historyHtml = '<span class="text-cyan-400/80 shrink-0">近期軌跡：</span>';
       recent.forEach((item, idx) => {
         const isLast = idx === recent.length - 1;
-        historyHtml += `<span class="shrink-0 px-2 py-0.5 rounded ${isLast ? 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 font-bold' : 'bg-slate-900 text-slate-400'}">${item.date} ${Number(item.weight).toFixed(1)}kg</span>`;
+        historyHtml += `<span class="shrink-0 px-2 py-0.5 rounded ${isLast ? 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 font-bold' : 'bg-slate-900 text-slate-400'}">${escapeHtml(item.date)} ${Number(item.weight).toFixed(1)}kg</span>`;
       });
       historyBar.innerHTML = historyHtml;
+    }
+
+    function promptEditHunterName() {
+      const modal = document.getElementById('hunter-name-modal');
+      const input = document.getElementById('hunter-name-input');
+      input.value = state.hunterName || '燄紋';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeHunterNameModal() {
+      const modal = document.getElementById('hunter-name-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveHunterName() {
+      const input = document.getElementById('hunter-name-input');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('⚠️ 請輸入獵人代號');
+        return;
+      }
+      state.hunterName = val;
+      saveState();
+      renderStatusWindow();
+      closeHunterNameModal();
+      showToast(`✔ 獵人代號已更新為「${val}」`);
+    }
+
+    function equipTitle(title) {
+      if (!state.unlockedTitles.includes(title)) return;
+      state.equippedTitle = title;
+      saveState();
+      renderStatusWindow();
+      showToast(`🏅 已裝備主稱號：${title}`);
     }
 
     function formatSecondsToMinSec(totalSec) {
@@ -1282,304 +1401,151 @@
         .replace(/'/g, '&#39;');
     }
 
-    function equipTitle(title) {
-      if (!state.unlockedTitles.includes(title)) return;
-      state.equippedTitle = title;
-      saveState();
-      renderStatusWindow();
-      showToast(`🏅 已裝備稱號：${title}`);
-    }
-
     // ==========================================
-    // 5. 囚徒健身六藝十式渲染與自動升級偵測邏輯
+    // 4. TAB 1：今日作戰與飲水渲染邏輯
     // ==========================================
-    function setCcFilterMode(mode) {
-      state.ccFilterMode = mode;
-      saveState();
-      renderConvictSkills();
-    }
+    function renderQuestModule() {
+      const mode = state.questMode;
+      const btnA = document.getElementById('mode-btn-A');
+      const btnB = document.getElementById('mode-btn-B');
 
-    function togglePromotionGuide() {
-      const body = document.getElementById('promotion-guide-body');
-      const chevron = document.getElementById('promo-guide-chevron');
-      const isHidden = body.classList.contains('hidden');
-      if (isHidden) {
-        body.classList.remove('hidden');
-        chevron.style.transform = 'rotate(180deg)';
+      if (mode === 'A') {
+        btnA.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.25)]';
+        btnB.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent';
       } else {
-        body.classList.add('hidden');
-        chevron.style.transform = 'rotate(0deg)';
-      }
-    }
-
-    function renderConvictSkills() {
-      const filterMode = state.ccFilterMode || 'beginner';
-      const btnBeg = document.getElementById('cc-filter-beginner');
-      const btnAll = document.getElementById('cc-filter-all');
-
-      if (filterMode === 'beginner') {
-        btnBeg.className = 'py-2 px-2 rounded-lg text-xs font-bold transition bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_10px_rgba(0,229,255,0.2)]';
-        btnAll.className = 'py-2 px-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200 border border-transparent';
-      } else {
-        btnAll.className = 'py-2 px-2 rounded-lg text-xs font-bold transition bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_10px_rgba(0,229,255,0.2)]';
-        btnBeg.className = 'py-2 px-2 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200 border border-transparent';
+        btnB.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.25)]';
+        btnA.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent';
       }
 
-      let totalSteps = 0;
-      let anyReadyToPromote = false;
+      const list = QUEST_DEFINITIONS[mode];
+      const completed = state.completedQuests[mode] || [];
+      const container = document.getElementById('quest-list');
 
-      const cardsHtml = CONVICT_SKILLS.map(skill => {
-        const prog = state.convictProgress[skill.id] || { step: 1, sets: 1, reps: 10 };
-        totalSteps += prog.step;
+      // 動態同步目前《囚徒健身》六藝正在修煉的式數摘要
+      const activeArtsSummary = CONVICT_ARTS_DB.slice(0, 3).map(art => {
+        const cur = state.convictArts[art.id] || { step: 1, sets: 1, reps: 10 };
+        const stepObj = art.steps[cur.step - 1];
+        return `${art.name}第${cur.step}式(${cur.sets}×${cur.reps})`;
+      }).join('、');
 
-        const currentStepObj = skill.steps[prog.step - 1] || skill.steps[0];
-        const nextStepObj = prog.step < 10 ? skill.steps[prog.step] : null;
-        const unit = currentStepObj.unit || '下';
-
-        const [begSets, begReps] = currentStepObj.beg;
-        const [intSets, intReps] = currentStepObj.int;
-        const [upgSets, upgReps] = currentStepObj.upg;
-
-        // 自動升級門檻偵測器：組數 >= 升級組數 且 次數/秒數 >= 升級次數
-        const isMaxStep = prog.step >= 10;
-        const isReadyToPromote = !isMaxStep && prog.sets >= upgSets && prog.reps >= upgReps;
-        if (isReadyToPromote) anyReadyToPromote = true;
-
-        // 計算往升級門檻的百分比進度
-        const targetVolume = upgSets * upgReps;
-        const currentVolume = prog.sets * prog.reps;
-        const volumePct = Math.min(100, Math.round((currentVolume / targetVolume) * 100));
-
-        // 篩選模式：顯示「初級起點（第 1～2 式）」或「全部 10 式微縮路徑」
-        const stepsToPreview = filterMode === 'beginner'
-          ? skill.steps.slice(0, 2)
-          : skill.steps;
-
+      container.innerHTML = list.map((q, idx) => {
+        const isDone = completed.includes(q.id);
+        const dynamicSub = idx === 0
+          ? `${q.sub}｜當前進度：${activeArtsSummary} 等`
+          : q.sub;
         return `
-          <div class="bg-slate-950/85 border rounded-xl p-3.5 space-y-2.5 transition-all ${
-            isReadyToPromote ? 'pulse-gold' : 'border-cyan-500/35'
+          <div onclick="toggleQuest('${q.id}')" class="quest-item cursor-pointer p-3 rounded-xl border flex items-center justify-between gap-3 ${
+            isDone
+              ? 'bg-cyan-950/55 border-cyan-400/70 shadow-[inset_0_0_12px_rgba(0,229,255,0.18)]'
+              : 'bg-slate-950/65 border-cyan-500/25 hover:border-cyan-500/50'
           }">
-            <!-- 招式頂部標題與目前進階狀態 -->
-            <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-6 h-6 rounded-md flex items-center justify-center border shrink-0 transition ${
+                isDone
+                  ? 'bg-cyan-400 border-cyan-300 text-slate-950 shadow-[0_0_10px_rgba(0,229,255,0.8)]'
+                  : 'border-cyan-500/50 bg-slate-900'
+              }">
+                ${isDone ? '<svg class="w-4 h-4 font-black" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </div>
               <div>
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-1.5 py-0.5 rounded text-[10px] font-hud font-bold bg-cyan-500/20 border border-cyan-400/50 text-cyan-300">
-                    ${skill.name}
-                  </span>
-                  <span class="text-[10px] font-hud text-slate-400">${skill.statTag}</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-black text-white mt-1">
-                  第 ${prog.step} 式：${currentStepObj.name}
-                </h3>
-              </div>
-
-              <button onclick="openCcStepsModal('${skill.id}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-900 border border-cyan-500/35 text-cyan-300 text-[10px] font-bold hover:bg-cyan-950 active:scale-95 transition">
-                查看全10式
-              </button>
-            </div>
-
-            <!-- 達標升級高亮提示徽章 -->
-            ${isReadyToPromote ? `
-              <div class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-200 text-xs font-black flex items-center gap-1.5">
-                <span>✨ 已達升級門檻！確認體感無痛即可晉升</span>
-              </div>
-            ` : ''}
-
-            <!-- 居家安全適配提醒（針對引體向上與舉腿） -->
-            ${skill.safetyNote ? `
-              <div class="px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-[11px] flex items-start gap-1.5">
-                <span class="shrink-0 mt-0.5">🛡️</span>
-                <span>${skill.safetyNote}</span>
-              </div>
-            ` : ''}
-
-            <!-- 三階組數與次數標準對照表 -->
-            <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
-              <div class="p-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80">
-                <div class="text-[10px] text-slate-400">初級標準</div>
-                <div class="font-hud font-bold text-slate-200 mt-0.5">${begSets}組 × ${begReps}${unit}</div>
-              </div>
-              <div class="p-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80">
-                <div class="text-[10px] text-cyan-300/80">中級標準</div>
-                <div class="font-hud font-bold text-cyan-200 mt-0.5">${intSets}組 × ${intReps}${unit}</div>
-              </div>
-              <div class="p-1.5 rounded-lg bg-amber-950/35 border border-amber-500/40">
-                <div class="text-[10px] text-amber-300 font-bold">升級門檻</div>
-                <div class="font-hud font-black text-amber-300 mt-0.5">${upgSets}組 × ${upgReps}${unit}</div>
+                <div class="text-xs sm:text-sm font-bold ${isDone ? 'text-cyan-200 line-through opacity-85' : 'text-white'}">${q.title}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${dynamicSub}</div>
               </div>
             </div>
-
-            <!-- 進度條 -->
-            <div>
-              <div class="flex justify-between items-center text-[11px] mb-1">
-                <span class="text-slate-300">當前紀錄：<b class="font-hud text-cyan-300">${prog.sets} 組 × ${prog.reps} ${unit}</b></span>
-                <span class="font-hud text-slate-400">門檻達成度 ${volumePct}%</span>
-              </div>
-              <div class="w-full h-2 bg-slate-900 rounded-full border border-cyan-500/30 overflow-hidden p-0.2">
-                <div class="h-full rounded-full ${isReadyToPromote ? 'bg-gradient-to-r from-amber-500 to-yellow-300' : 'bg-gradient-to-r from-cyan-500 to-emerald-400'} transition-all duration-500" style="width: ${volumePct}%;"></div>
-              </div>
-            </div>
-
-            <!-- 動作要領與發力重點 -->
-            <div class="text-[11px] text-slate-300 bg-slate-900/65 p-2.5 rounded-lg border border-cyan-500/20 leading-relaxed">
-              <span class="text-cyan-400 font-bold">動作要領：</span>${currentStepObj.cue}
-            </div>
-
-            <!-- 篩選模式下預覽該技能的初級路徑或全階路徑 -->
-            <div class="flex items-center gap-1 overflow-x-auto pb-0.5 text-[10px]">
-              ${stepsToPreview.map(st => {
-                const isCurr = st.step === prog.step;
-                const isDone = st.step < prog.step;
-                return `<span class="shrink-0 px-2 py-0.5 rounded border ${
-                  isCurr
-                    ? 'bg-cyan-500/25 border-cyan-400 text-cyan-200 font-bold'
-                    : isDone
-                      ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-300'
-                      : 'bg-slate-900 border-slate-800 text-slate-500'
-                }">第${st.step}式 ${st.name}</span>`;
-              }).join('')}
-            </div>
-
-            <!-- 互動式組數與次數更新控制器 -->
-            <div class="flex items-center justify-between gap-2 pt-1 border-t border-cyan-500/20">
-              <div class="flex items-center gap-1.5 text-xs text-slate-200">
-                <input id="cc-sets-${skill.id}" type="number" min="1" max="20" value="${prog.sets}" class="w-12 px-1.5 py-1.5 rounded bg-slate-900 border border-cyan-500/40 text-white font-hud text-xs text-center focus:outline-none focus:border-cyan-300" />
-                <span class="text-[11px] text-slate-400">組 ×</span>
-                <input id="cc-reps-${skill.id}" type="number" min="1" max="500" value="${prog.reps}" class="w-14 px-1.5 py-1.5 rounded bg-slate-900 border border-cyan-500/40 text-white font-hud text-xs text-center focus:outline-none focus:border-cyan-300" />
-                <span class="text-[11px] text-slate-400">${unit}</span>
-              </div>
-
-              <button onclick="updateConvictRecord('${skill.id}')" class="px-3 py-1.5 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400 text-cyan-200 text-xs font-bold active:scale-95 transition shrink-0">
-                更新紀錄
-              </button>
-            </div>
-
-            <!-- 晉升下一式按鈕（達標時亮起金色；未達標也可手動確認後晉升） -->
-            ${!isMaxStep ? `
-              <button onclick="promoteConvictSkill('${skill.id}')" class="w-full py-2.5 px-3 rounded-lg font-black text-xs tracking-wide transition active:scale-95 flex items-center justify-center gap-1.5 ${
-                isReadyToPromote
-                  ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-[0_0_16px_rgba(251,191,36,0.7)]'
-                  : 'bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/35 text-cyan-300/80'
-              }">
-                <span>${isReadyToPromote ? '⚡ 晉升下一式' : '手動確認晉升至'}：第 ${prog.step + 1} 式【${nextStepObj.name}】(+100 EXP & +1 PT)</span>
-              </button>
-            ` : `
-              <div class="w-full py-2 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 text-center text-xs font-black">
-                👑 已登頂該藝第 10 式大師境界！
-              </div>
-            `}
+            <span class="text-[10px] font-hud px-2 py-0.5 rounded shrink-0 ${isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'text-slate-500'}">
+              ${isDone ? 'CLEARED' : 'PENDING'}
+            </span>
           </div>
         `;
       }).join('');
 
-      document.getElementById('convict-cards-container').innerHTML = cardsHtml;
-      const avgStep = (totalSteps / CONVICT_SKILLS.length).toFixed(1);
-      document.getElementById('cc-total-mastery-badge').textContent = `平均 第 ${avgStep} 式`;
+      document.getElementById('quest-progress-badge').textContent = `${completed.length} / ${list.length} 完成`;
 
-      const dot = document.getElementById('convict-ready-dot');
-      if (anyReadyToPromote) {
-        dot.classList.remove('hidden');
+      // 超慢跑即時登錄區提示
+      const bestM = Math.floor(state.milestones.jogBestSec / 60);
+      const bestS = String(state.milestones.jogBestSec % 60).padStart(2, '0');
+      document.getElementById('daily-jog-best-hint').textContent = `最高 ${bestM}:${bestS}`;
+
+      const summaryEl = document.getElementById('today-jog-summary');
+      if (state.todayJogLog) {
+        summaryEl.classList.remove('hidden');
+        summaryEl.textContent = `✔ 今日已登錄超慢跑：${formatSecondsToMinSec(state.todayJogLog.sec)}${state.todayJogLog.bpm ? `（心率 ${state.todayJogLog.bpm} bpm）` : ''}`;
       } else {
-        dot.classList.add('hidden');
+        summaryEl.classList.add('hidden');
       }
     }
 
-    function updateConvictRecord(skillId) {
-      const skill = CONVICT_SKILLS.find(s => s.id === skillId);
-      if (!skill) return;
+    function logDailyJogSession() {
+      const m = parseInt(document.getElementById('daily-jog-min').value || '0', 10);
+      const s = parseInt(document.getElementById('daily-jog-sec').value || '0', 10);
+      const bpm = parseInt(document.getElementById('daily-jog-bpm').value || '0', 10);
 
-      const setsInput = document.getElementById(`cc-sets-${skillId}`);
-      const repsInput = document.getElementById(`cc-reps-${skillId}`);
-      const sets = Math.max(1, parseInt(setsInput.value || '1', 10));
-      const reps = Math.max(1, parseInt(repsInput.value || '1', 10));
+      if (isNaN(m) || isNaN(s) || m < 0 || s < 0 || s >= 60 || (m === 0 && s === 0)) {
+        showToast('請輸入有效的超慢跑分鐘與秒數');
+        return;
+      }
 
-      const prog = state.convictProgress[skillId];
-      prog.sets = sets;
-      prog.reps = reps;
+      const totalSec = m * 60 + s;
+      state.todayJogLog = { sec: totalSec, bpm: bpm > 0 ? bpm : null };
 
-      const currentStepObj = skill.steps[prog.step - 1] || skill.steps[0];
-      const [upgSets, upgReps] = currentStepObj.upg;
-      const unit = currentStepObj.unit || '下';
+      // 自動勾選標準版第 3 項任務
+      if (state.questMode === 'A' && !state.completedQuests.A.includes('a3')) {
+        state.completedQuests.A.push('a3');
+      }
+
+      let recordMsg = `✔ 已記錄今日超慢跑 ${formatSecondsToMinSec(totalSec)}`;
+      if (totalSec > state.milestones.jogBestSec) {
+        state.milestones.jogBestSec = totalSec;
+        recordMsg = totalSec >= 1200
+          ? '🎉 突破 20 分鐘大關！請前往「主線目標」領取破關獎勵！'
+          : `🔥 刷新最高耐力紀錄：${formatSecondsToMinSec(totalSec)}！`;
+      }
+
+      document.getElementById('daily-jog-min').value = '';
+      document.getElementById('daily-jog-sec').value = '';
+      document.getElementById('daily-jog-bpm').value = '';
 
       saveState();
-      renderConvictSkills();
       renderQuestModule();
+      renderMilestones();
+      showToast(recordMsg);
+    }
 
-      if (prog.step < 10 && sets >= upgSets && reps >= upgReps) {
-        showToast(`✨ 【${skill.name}】已達升級門檻！確認體感無痛即可點擊金色晉升按鈕！`);
-      } else {
-        showToast(`✔ 已更新【${skill.name}】第${prog.step}式紀錄：${sets} 組 × ${reps} ${unit}`);
+    function renderWaterTracker() {
+      const total = state.waterMl;
+      document.getElementById('water-total-text').textContent = total;
+
+      for (let i = 1; i <= 4; i++) {
+        const cupStart = (i - 1) * 700;
+        const fillAmount = Math.max(0, Math.min(700, total - cupStart));
+        const percent = Math.round((fillAmount / 700) * 100);
+
+        const liquidEl = document.getElementById(`cup-liquid-${i}`);
+        const cupEl = document.getElementById(`cup-${i}`);
+        liquidEl.style.height = `${percent}%`;
+
+        if (percent >= 100) {
+          cupEl.classList.add('border-cyan-300', 'shadow-[0_0_14px_rgba(0,229,255,0.45)]');
+          cupEl.classList.remove('border-cyan-500/40');
+        } else {
+          cupEl.classList.remove('border-cyan-300', 'shadow-[0_0_14px_rgba(0,229,255,0.45)]');
+          cupEl.classList.add('border-cyan-500/40');
+        }
       }
-    }
 
-    function promoteConvictSkill(skillId) {
-      const skill = CONVICT_SKILLS.find(s => s.id === skillId);
-      if (!skill) return;
-      const prog = state.convictProgress[skillId];
-      if (prog.step >= 10) return;
-
-      prog.step += 1;
-      const nextStepObj = skill.steps[prog.step - 1];
-      const [begSets, begReps] = nextStepObj.beg;
-      prog.sets = begSets;
-      prog.reps = begReps;
-
-      grantRewards({
-        expGain: 100,
-        ptGain: 1,
-        titleUnlock: null,
-        bannerTitle: 'TECHNIQUE PROMOTED!',
-        bannerSubtitle: `【${skill.name}】成功晉升第 ${prog.step} 式：${nextStepObj.name}！`
-      });
-    }
-
-    function openCcStepsModal(skillId) {
-      const skill = CONVICT_SKILLS.find(s => s.id === skillId);
-      if (!skill) return;
-      const prog = state.convictProgress[skillId] || { step: 1 };
-
-      document.getElementById('cc-modal-title').textContent = `${skill.name}（${skill.en}）｜全 10 式進階路線`;
-      const listHtml = skill.steps.map(st => {
-        const unit = st.unit || '下';
-        const isCurrent = st.step === prog.step;
-        const isCleared = st.step < prog.step;
-        return `
-          <div class="p-2.5 rounded-xl border ${
-            isCurrent
-              ? 'bg-cyan-950/60 border-cyan-400 shadow-[0_0_12px_rgba(0,229,255,0.2)]'
-              : isCleared
-                ? 'bg-emerald-950/25 border-emerald-500/35'
-                : 'bg-slate-950/70 border-slate-800'
-          }">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-black ${isCurrent ? 'text-cyan-200' : isCleared ? 'text-emerald-300' : 'text-slate-300'}">
-                第 ${st.step} 式：${st.name}
-              </span>
-              <span class="text-[10px] font-hud px-1.5 py-0.5 rounded ${
-                isCurrent ? 'bg-cyan-500/30 text-cyan-200' : isCleared ? 'bg-emerald-500/20 text-emerald-300' : 'text-slate-500'
-              }">
-                ${isCurrent ? '修行中' : isCleared ? '已掌握 ✔' : `門檻 ${st.upg[0]}×${st.upg[1]}${unit}`}
-              </span>
-            </div>
-            <p class="text-[11px] text-slate-400 mt-1">${st.cue}</p>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('cc-modal-list').innerHTML = listHtml;
-      const modal = document.getElementById('cc-steps-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeCcStepsModal() {
-      const modal = document.getElementById('cc-steps-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const statusTag = document.getElementById('water-status-tag');
+      if (total >= 2800) {
+        statusTag.innerHTML = '<span class="text-cyan-300">⚡ 2800 ml 滿杯狂暴充能達成！</span>';
+      } else if (total >= 2000) {
+        statusTag.innerHTML = '<span class="text-emerald-400">✔ 淨化藥劑 2000 ml 基準線達標！</span>';
+      } else {
+        const remain = 2000 - total;
+        statusTag.innerHTML = `<span class="text-slate-300">⏳ 距離 2000 ml 基準還差 <b class="text-cyan-300">${remain} ml</b></span>`;
+      }
     }
 
     // ==========================================
-    // 6. 自訂目標系統 (Custom Quest Creator) 邏輯
+    // 5. TAB 2：主線里程碑與自訂目標渲染邏輯
     // ==========================================
     function renderCustomQuests() {
       const container = document.getElementById('custom-quests-container');
@@ -1600,7 +1566,7 @@
         const isConfirmingDelete = deleteConfirmId === cq.id;
 
         const rewardParts = [`+${cq.exp} EXP`];
-        if (cq.points > 0) rewardParts.push(`+${cq.points} 點數`);
+        if (cq.points > 0) rewardParts.push(`+${cq.points} PT`);
         if (cq.rewardTitle) rewardParts.push(`稱號${cq.rewardTitle}`);
 
         let badgeHtml = '';
@@ -1623,9 +1589,10 @@
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-1.5 py-0.2 rounded text-[9px] font-hud font-bold bg-indigo-500/25 border border-indigo-400/50 text-indigo-200">支線 / 自訂</span>
+                  <span class="px-1.5 py-0.2 rounded text-[9px] font-hud font-bold bg-indigo-500/25 border border-indigo-400/50 text-indigo-200">自訂目標</span>
                   <span class="text-xs sm:text-sm font-black text-white break-words">${escapeHtml(cq.title)}</span>
                 </div>
+                ${cq.note ? `<div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(cq.note)}</div>` : ''}
                 <div class="text-[11px] text-amber-300/90 mt-0.5 font-medium">
                   獎勵：${escapeHtml(rewardParts.join('｜'))}
                 </div>
@@ -1634,10 +1601,14 @@
               <div class="flex items-center gap-1 shrink-0">
                 ${badgeHtml}
                 <button onclick="openCustomQuestModal('${cq.id}')" title="編輯目標" class="p-1.5 rounded-lg bg-slate-900 border border-cyan-500/30 text-slate-300 hover:text-cyan-200 active:scale-90 transition">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                  </svg>
                 </button>
                 <button onclick="requestDeleteCustomQuest('${cq.id}')" title="刪除目標" class="p-1.5 rounded-lg bg-slate-900 border ${isConfirmingDelete ? 'border-rose-500 text-rose-400 bg-rose-950/60' : 'border-cyan-500/30 text-slate-400 hover:text-rose-300'} active:scale-90 transition">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
                 </button>
               </div>
             </div>
@@ -1691,10 +1662,401 @@
           </div>
         `;
       }).join('');
-
-      if (window.lucide) lucide.createIcons();
     }
 
+    function renderMilestones() {
+      const ms = state.milestones;
+      const targetSec = 1200;
+      const jogPct = Math.min(100, Math.round((ms.jogBestSec / targetSec) * 100));
+      document.getElementById('jog-best-text').textContent = formatSecondsToMinSec(ms.jogBestSec);
+      document.getElementById('jog-progress-bar').style.width = `${jogPct}%`;
+
+      const jogBadge = document.getElementById('jog-status-badge');
+      const jogCard = document.getElementById('milestone-jog-card');
+      const btnClaimJog = document.getElementById('btn-claim-jog');
+
+      if (ms.jogClaimed) {
+        jogBadge.textContent = 'CLEARED ✔';
+        jogBadge.className = 'shrink-0 px-2 py-0.5 rounded text-[10px] font-hud font-bold bg-amber-500/25 border border-amber-400 text-amber-300';
+        jogCard.classList.add('milestone-cleared-panel');
+        btnClaimJog.classList.add('hidden');
+      } else if (ms.jogBestSec >= targetSec) {
+        jogBadge.textContent = '100% READY';
+        jogBadge.className = 'shrink-0 px-2 py-0.5 rounded text-[10px] font-hud font-bold bg-emerald-500/25 border border-emerald-400 text-emerald-300 animate-pulse';
+        jogCard.classList.remove('milestone-cleared-panel');
+        btnClaimJog.classList.remove('hidden');
+      } else {
+        jogBadge.textContent = `${jogPct}%`;
+        jogBadge.className = 'shrink-0 px-2 py-0.5 rounded text-[10px] font-hud font-bold bg-cyan-500/20 border border-cyan-400/40 text-cyan-300';
+        jogCard.classList.remove('milestone-cleared-panel');
+        btnClaimJog.classList.add('hidden');
+      }
+
+      const days = Math.max(0, Math.min(7, ms.streakDays));
+      document.getElementById('streak-count-badge').textContent = `${days} / 7 天`;
+
+      const nodesContainer = document.getElementById('streak-nodes-container');
+      let nodesHtml = '';
+      for (let d = 1; d <= 7; d++) {
+        const active = d <= days;
+        nodesHtml += `
+          <div class="h-8 rounded-lg border flex flex-col items-center justify-center transition-all ${
+            active
+              ? 'bg-cyan-500/30 border-cyan-300 text-cyan-200 shadow-[0_0_10px_rgba(0,229,255,0.45)]'
+              : 'bg-slate-900/80 border-slate-700/70 text-slate-500'
+          }">
+            <span class="text-[9px] font-hud font-bold">D${d}</span>
+            <span class="text-[10px] leading-none">${active ? '✦' : '·'}</span>
+          </div>
+        `;
+      }
+      nodesContainer.innerHTML = nodesHtml;
+
+      const streakCard = document.getElementById('milestone-streak-card');
+      const btnClaimStreak = document.getElementById('btn-claim-streak');
+
+      if (ms.streakClaimed) {
+        streakCard.classList.add('milestone-cleared-panel');
+        btnClaimStreak.classList.add('hidden');
+      } else if (days >= 7) {
+        streakCard.classList.remove('milestone-cleared-panel');
+        btnClaimStreak.classList.remove('hidden');
+      } else {
+        streakCard.classList.remove('milestone-cleared-panel');
+        btnClaimStreak.classList.add('hidden');
+      }
+    }
+
+    // ==========================================
+    // 6. TAB 3：囚徒健身六藝渲染與晉升邏輯
+    // ==========================================
+    function togglePromotionGuide() {
+      promotionGuideOpen = !promotionGuideOpen;
+      const body = document.getElementById('promotion-guide-body');
+      const btn = document.getElementById('promotion-guide-toggle-btn');
+      if (promotionGuideOpen) {
+        body.classList.remove('hidden');
+        btn.textContent = '收合 ▲';
+      } else {
+        body.classList.add('hidden');
+        btn.textContent = '展開 ▼';
+      }
+    }
+
+    function setConvictFilter(mode) {
+      convictFilterMode = mode;
+      const btnCur = document.getElementById('cc-filter-current');
+      const btnAll = document.getElementById('cc-filter-all');
+      if (mode === 'beginner') {
+        btnCur.className = 'px-2.5 py-1 rounded text-[11px] font-bold bg-cyan-500/25 border border-cyan-400 text-cyan-200 transition';
+        btnAll.className = 'px-2.5 py-1 rounded text-[11px] font-bold text-slate-400 hover:text-slate-200 border border-transparent transition';
+      } else {
+        btnAll.className = 'px-2.5 py-1 rounded text-[11px] font-bold bg-cyan-500/25 border border-cyan-400 text-cyan-200 transition';
+        btnCur.className = 'px-2.5 py-1 rounded text-[11px] font-bold text-slate-400 hover:text-slate-200 border border-transparent transition';
+      }
+      renderConvictArts();
+    }
+
+    function renderConvictArts() {
+      const container = document.getElementById('convict-arts-container');
+
+      // 更新篩選按鈕文字
+      const btnCur = document.getElementById('cc-filter-current');
+      const btnAll = document.getElementById('cc-filter-all');
+      if (btnCur && btnAll) {
+        btnCur.textContent = '只看初級起點 (第1~2式)';
+        btnAll.textContent = '查看全 10 式';
+      }
+
+      container.innerHTML = CONVICT_ARTS_DB.map(art => {
+        const userArt = state.convictArts[art.id] || { step: 1, sets: 1, reps: 10 };
+        const currentStepNum = Math.max(1, Math.min(10, userArt.step));
+        const stepObj = art.steps[currentStepNum - 1];
+        const isTimed = Boolean(stepObj.isTimedSec);
+        const repUnit = isTimed ? '秒' : '下';
+
+        const isReadyToPromote = currentStepNum < 10 &&
+          userArt.sets >= stepObj.targetSets &&
+          userArt.reps >= stepObj.targetReps;
+
+        const isMaxMaster = currentStepNum === 10 &&
+          userArt.sets >= stepObj.targetSets &&
+          userArt.reps >= stepObj.targetReps;
+
+        // 依篩選模式決定顯示「第 1～2 式」或「全 10 式」路線圖
+        const visibleSteps = convictFilterMode === 'beginner'
+          ? art.steps.filter(s => s.step <= 2 || s.step === currentStepNum)
+          : art.steps;
+
+        const routeTitle = convictFilterMode === 'beginner'
+          ? '初級起點路線（第 1～2 式，點擊可切換修煉式）：'
+          : '全 10 式完整進階圖鑑（點擊可切換修煉式）：';
+
+        const allStepsHtml = `
+          <div class="mt-2.5 pt-2.5 border-t border-cyan-500/20 space-y-1">
+            <div class="text-[10px] font-hud text-cyan-300/80 mb-1">${routeTitle}</div>
+            ${visibleSteps.map(s => {
+              const isCur = s.step === currentStepNum;
+              const isPassed = s.step < currentStepNum;
+              return `
+                <div onclick="jumpToConvictStep('${art.id}', ${s.step})" class="cursor-pointer px-2.5 py-1.5 rounded-lg flex items-center justify-between text-[11px] transition ${
+                  isCur
+                    ? 'bg-cyan-500/25 border border-cyan-400 text-white font-bold'
+                    : isPassed
+                      ? 'bg-slate-900/50 text-emerald-300/85 hover:bg-slate-900'
+                      : 'bg-slate-950/60 text-slate-400 hover:bg-slate-900/80'
+                }">
+                  <span>${isPassed ? '✔ ' : isCur ? '▶ ' : ''}第 ${s.step} 式：${s.name}</span>
+                  <span class="font-hud text-[10px] opacity-85">門檻 ${s.pro}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateConvictRecord(artId) {
+      const setsEl = document.getElementById(`cc-sets-${artId}`);
+      const repsEl = document.getElementById(`cc-reps-${artId}`);
+      const sets = Math.max(1, parseInt(setsEl.value || '1', 10));
+      const reps = Math.max(1, parseInt(repsEl.value || '1', 10));
+
+      state.convictArts[artId].sets = sets;
+      state.convictArts[artId].reps = reps;
+      saveState();
+      renderConvictArts();
+      checkConvictThresholdToast(artId);
+    }
+
+    function quickAdjustConvict(artId, dSets, dReps) {
+      const cur = state.convictArts[artId];
+      cur.sets = Math.max(1, (cur.sets || 1) + dSets);
+      cur.reps = Math.max(1, (cur.reps || 1) + dReps);
+      saveState();
+      renderConvictArts();
+      checkConvictThresholdToast(artId);
+    }
+
+    function checkConvictThresholdToast(artId) {
+      const art = CONVICT_ARTS_DB.find(a => a.id === artId);
+      const cur = state.convictArts[artId];
+      const stepObj = art.steps[cur.step - 1];
+      if (cur.step < 10 && cur.sets >= stepObj.targetSets && cur.reps >= stepObj.targetReps) {
+        showToast(`🔥 【${art.name}：${stepObj.name}】已達升級門檻（${stepObj.pro}）！確認動作無痛即可晉升`);
+      }
+    }
+
+    function jumpToConvictStep(artId, stepNum) {
+      const art = CONVICT_ARTS_DB.find(a => a.id === artId);
+      const stepObj = art.steps[stepNum - 1];
+      state.convictArts[artId] = {
+        step: stepNum,
+        sets: 1,
+        reps: stepObj.isTimedSec ? 30 : 10
+      };
+      saveState();
+      renderConvictArts();
+      showToast(`已切換【${art.name}】至第 ${stepNum} 式：${stepObj.name}`);
+    }
+
+    function openPromotionConfirmModal(artId) {
+      const art = CONVICT_ARTS_DB.find(a => a.id === artId);
+      const cur = state.convictArts[artId];
+      if (!art || cur.step >= 10) return;
+
+      pendingPromotionArtId = artId;
+      const curStepObj = art.steps[cur.step - 1];
+      const nextStepObj = art.steps[cur.step];
+
+      document.getElementById('promo-modal-title').textContent = `【${art.name}】晉升第 ${nextStepObj.step} 式檢核`;
+      document.getElementById('promo-next-step-name').textContent = `第 ${nextStepObj.step} 式：${nextStepObj.name}`;
+
+      const metNumbers = cur.sets >= curStepObj.targetSets && cur.reps >= curStepObj.targetReps;
+      const descEl = document.getElementById('promo-modal-desc');
+      if (metNumbers) {
+        descEl.innerHTML = `你已達成數字門檻（<b class="text-amber-300">${curStepObj.pro}</b>）！請最後確認：全程皆為 <b class="text-cyan-300">2-1-2 慢速受控節奏</b>，且隔天關節<b class="text-emerald-300">零刺痛與緊繃不適</b>？`;
+      } else {
+        descEl.innerHTML = `目前紀錄為 <b>${cur.sets} 組 × ${cur.reps} ${curStepObj.isTimedSec ? '秒' : '下'}</b>（建議門檻 ${curStepObj.pro}）。若你已能輕鬆達標且<b class="text-emerald-300">關節零不適</b>，仍可直接晉升！`;
+      }
+
+      const modal = document.getElementById('promotion-confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePromotionConfirmModal() {
+      pendingPromotionArtId = null;
+      const modal = document.getElementById('promotion-confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function executeArtPromotion() {
+      if (!pendingPromotionArtId) return;
+      const art = CONVICT_ARTS_DB.find(a => a.id === pendingPromotionArtId);
+      const cur = state.convictArts[pendingPromotionArtId];
+      if (!art || cur.step >= 10) return;
+
+      const nextStepNum = cur.step + 1;
+      const nextStepObj = art.steps[nextStepNum - 1];
+      state.convictArts[pendingPromotionArtId] = {
+        step: nextStepNum,
+        sets: 1,
+        reps: nextStepObj.isTimedSec ? 30 : 10
+      };
+
+      closePromotionConfirmModal();
+      grantRewards({
+        expGain: 100,
+        ptGain: 1,
+        titleUnlock: null,
+        bannerTitle: 'ART PROMOTED!',
+        bannerSubtitle: `【${art.name}】晉升第 ${nextStepNum} 式：${nextStepObj.name}！`
+      });
+    }
+
+    // ==========================================
+    // 7. 基礎互動與結算邏輯
+    // ==========================================
+    function renderSettlementButton() {
+      const btn = document.getElementById('btn-settle-quest');
+      if (state.settledToday) {
+        btn.className = 'w-full py-3.5 px-4 rounded-xl bg-emerald-950/70 border border-emerald-400/60 text-emerald-300 font-bold text-sm tracking-wide flex items-center justify-center gap-2 cursor-default';
+        btn.innerHTML = '<span>✔ 今日任務已結算歸檔（可隨時複製戰報）</span>';
+      } else {
+        btn.className = 'w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 border border-cyan-300 text-white font-black text-sm tracking-wide shadow-[0_0_20px_rgba(0,229,255,0.45)] active:scale-[0.98] transition flex items-center justify-center gap-2';
+        btn.innerHTML = '<span>⚡ 結算今日任務 (+50 EXP & 連擊 +1 天)</span>';
+      }
+    }
+
+    function switchQuestMode(mode) {
+      state.questMode = mode;
+      saveState();
+      renderQuestModule();
+      renderMilestones();
+      showToast(recordMsg);
+    }
+
+    function toggleQuest(id) {
+      const mode = state.questMode;
+      const list = state.completedQuests[mode];
+      const index = list.indexOf(id);
+      if (index > -1) {
+        list.splice(index, 1);
+      } else {
+        list.push(id);
+      }
+      saveState();
+      renderQuestModule();
+    }
+
+    function toggleCup(cupIndex) {
+      const targetFull = cupIndex * 700;
+      const prevFull = (cupIndex - 1) * 700;
+      if (state.waterMl >= targetFull) {
+        state.waterMl = prevFull;
+      } else {
+        state.waterMl = targetFull;
+      }
+      saveState();
+      renderWaterTracker();
+    }
+
+    function adjustWater(delta) {
+      state.waterMl = Math.max(0, Math.min(4200, state.waterMl + delta));
+      saveState();
+      renderWaterTracker();
+    }
+
+    function logWeight() {
+      const input = document.getElementById('weight-input');
+      const val = parseFloat(input.value);
+      if (isNaN(val) || val < 30 || val > 250) {
+        showToast('請輸入有效的體重數字（例如 75.2）');
+        return;
+      }
+      const rounded = Math.round(val * 10) / 10;
+      state.currentWeight = rounded;
+
+      const now = new Date();
+      const dateStr = `${now.getMonth() + 1}/${now.getDate()}`;
+      state.weightHistory.push({ date: dateStr, weight: rounded });
+      if (state.weightHistory.length > 15) {
+        state.weightHistory.shift();
+      }
+
+      input.value = '';
+      saveState();
+      renderStatusWindow();
+      showToast(`✔ 負重數據已更新為 ${rounded.toFixed(1)} kg`);
+    }
+
+    function allocateStat(statKey) {
+      if (state.unallocatedPoints <= 0) return;
+      state.stats[statKey] += 1;
+      state.unallocatedPoints -= 1;
+      saveState();
+      renderStatusWindow();
+      const names = { str: '力量 (STR)', vit: '體質 (VIT)', agi: '敏捷 (AGI)' };
+      showToast(`▲ ${names[statKey]} 提升至 ${state.stats[statKey]}！`);
+    }
+
+    function grantRewards({ expGain, ptGain, titleUnlock, bannerTitle, bannerSubtitle }) {
+      state.exp += expGain;
+      state.unallocatedPoints += ptGain;
+
+      if (titleUnlock && !state.unlockedTitles.includes(titleUnlock)) {
+        state.unlockedTitles.push(titleUnlock);
+        state.equippedTitle = titleUnlock;
+      }
+
+      let leveledUp = false;
+      while (state.exp >= state.maxExp) {
+        state.exp -= state.maxExp;
+        state.level += 1;
+        state.unallocatedPoints += 1; // 升級額外贈送 +1 自由屬性點數
+        state.maxExp += 250;
+        leveledUp = true;
+      }
+
+      saveState();
+      renderAll();
+
+      document.getElementById('modal-clear-title').textContent = bannerTitle || 'QUEST CLEARED!';
+      document.getElementById('modal-clear-subtitle').textContent = bannerSubtitle || '任務結算完成！';
+      document.getElementById('modal-reward-exp').textContent = `+${expGain} EXP`;
+
+      const ptRow = document.getElementById('modal-pt-row');
+      if (ptGain > 0 || leveledUp) {
+        ptRow.classList.remove('hidden');
+        document.getElementById('modal-reward-pt').textContent = `+${ptGain + (leveledUp ? 1 : 0)} PT`;
+      } else {
+        ptRow.classList.add('hidden');
+      }
+
+      const titleRow = document.getElementById('modal-title-row');
+      if (titleUnlock) {
+        titleRow.classList.remove('hidden');
+        document.getElementById('modal-unlocked-title').textContent = titleUnlock;
+      } else {
+        titleRow.classList.add('hidden');
+      }
+
+      const levelUpRow = document.getElementById('modal-levelup-row');
+      if (leveledUp) {
+        levelUpRow.classList.remove('hidden');
+        document.getElementById('modal-new-level').textContent = `Lv. ${state.level}`;
+      } else {
+        levelUpRow.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('quest-cleared-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // 自訂目標系統操作
     function openCustomQuestModal(editId = null) {
       const modal = document.getElementById('custom-quest-modal');
       const heading = document.getElementById('cq-modal-heading');
@@ -1706,6 +2068,7 @@
         heading.textContent = '編輯自訂系統目標';
         editInput.value = cq.id;
         document.getElementById('cq-title').value = cq.title;
+        document.getElementById('cq-note').value = cq.note || '';
         selectCustomQuestType(cq.type || 'counter');
         document.getElementById('cq-current').value = cq.current ?? 0;
         document.getElementById('cq-target').value = cq.target ?? 10;
@@ -1717,6 +2080,7 @@
         heading.textContent = '新增自訂系統目標';
         editInput.value = '';
         document.getElementById('cq-title').value = '';
+        document.getElementById('cq-note').value = '';
         selectCustomQuestType('counter');
         document.getElementById('cq-current').value = 0;
         document.getElementById('cq-target').value = 10;
@@ -1764,6 +2128,7 @@
         return;
       }
 
+      const note = document.getElementById('cq-note').value.trim();
       const type = currentModalQuestType;
       const current = Math.max(0, parseFloat(document.getElementById('cq-current').value) || 0);
       const target = Math.max(0.1, parseFloat(document.getElementById('cq-target').value) || 1);
@@ -1782,6 +2147,7 @@
           state.customQuests[idx] = {
             ...prev,
             title,
+            note,
             type,
             current: type === 'counter' ? current : prev.current,
             target: type === 'counter' ? target : 1,
@@ -1796,6 +2162,7 @@
         const newQuest = {
           id: 'cq_' + Date.now(),
           title,
+          note,
           type,
           current: type === 'counter' ? current : 0,
           target: type === 'counter' ? target : 1,
@@ -1807,7 +2174,7 @@
           claimed: false
         };
         state.customQuests.unshift(newQuest);
-        showToast('⚡ 新自訂目標已掛載至系統面板！');
+        showToast('⚡ 新自訂目標已掛載至主線面板！');
       }
 
       saveState();
@@ -1890,280 +2257,6 @@
       showToast('已刪除該自訂目標');
     }
 
-    // ==========================================
-    // 7. 既有里程碑、每日任務與飲水控制邏輯
-    // ==========================================
-    function renderMilestones() {
-      const ms = state.milestones;
-      const targetSec = 1200;
-      const jogPct = Math.min(100, Math.round((ms.jogBestSec / targetSec) * 100));
-      document.getElementById('jog-best-text').textContent = formatSecondsToMinSec(ms.jogBestSec);
-      document.getElementById('jog-progress-bar').style.width = `${jogPct}%`;
-
-      const jogBadge = document.getElementById('jog-status-badge');
-      const jogCard = document.getElementById('milestone-jog-card');
-      const btnClaimJog = document.getElementById('btn-claim-jog');
-
-      if (ms.jogClaimed) {
-        jogBadge.textContent = 'CLEARED ✔';
-        jogBadge.className = 'shrink-0 px-2 py-0.5 rounded text-[10px] font-hud font-bold bg-amber-500/25 border border-amber-400 text-amber-300';
-        jogCard.classList.add('milestone-cleared-panel');
-        btnClaimJog.classList.add('hidden');
-      } else if (ms.jogBestSec >= targetSec) {
-        jogBadge.textContent = '100% READY';
-        jogBadge.className = 'shrink-0 px-2 py-0.5 rounded text-[10px] font-hud font-bold bg-emerald-500/25 border border-emerald-400 text-emerald-300 animate-pulse';
-        jogCard.classList.remove('milestone-cleared-panel');
-        btnClaimJog.classList.remove('hidden');
-      } else {
-        jogBadge.textContent = `${jogPct}%`;
-        jogBadge.className = 'shrink-0 px-2 py-0.5 rounded text-[10px] font-hud font-bold bg-cyan-500/20 border border-cyan-400/40 text-cyan-300';
-        jogCard.classList.remove('milestone-cleared-panel');
-        btnClaimJog.classList.add('hidden');
-      }
-
-      const days = Math.max(0, Math.min(7, ms.streakDays));
-      document.getElementById('streak-count-badge').textContent = `${days} / 7 天`;
-
-      const nodesContainer = document.getElementById('streak-nodes-container');
-      let nodesHtml = '';
-      for (let d = 1; d <= 7; d++) {
-        const active = d <= days;
-        nodesHtml += `
-          <div class="h-8 rounded-lg border flex flex-col items-center justify-center transition-all ${
-            active
-              ? 'bg-cyan-500/30 border-cyan-300 text-cyan-200 shadow-[0_0_10px_rgba(0,229,255,0.45)]'
-              : 'bg-slate-900/80 border-slate-700/70 text-slate-500'
-          }">
-            <span class="text-[9px] font-hud font-bold">D${d}</span>
-            <span class="text-[10px] leading-none">${active ? '✦' : '·'}</span>
-          </div>
-        `;
-      }
-      nodesContainer.innerHTML = nodesHtml;
-
-      const streakCard = document.getElementById('milestone-streak-card');
-      const btnClaimStreak = document.getElementById('btn-claim-streak');
-
-      if (ms.streakClaimed) {
-        streakCard.classList.add('milestone-cleared-panel');
-        btnClaimStreak.classList.add('hidden');
-      } else if (days >= 7) {
-        streakCard.classList.remove('milestone-cleared-panel');
-        btnClaimStreak.classList.remove('hidden');
-      } else {
-        streakCard.classList.remove('milestone-cleared-panel');
-        btnClaimStreak.classList.add('hidden');
-      }
-    }
-
-    function renderQuestModule() {
-      const mode = state.questMode;
-      const btnA = document.getElementById('mode-btn-A');
-      const btnB = document.getElementById('mode-btn-B');
-
-      if (mode === 'A') {
-        btnA.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.25)]';
-        btnB.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent';
-      } else {
-        btnB.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.25)]';
-        btnA.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent';
-      }
-
-      const defs = getDynamicQuestDefinitions();
-      const list = defs[mode];
-      const completed = state.completedQuests[mode] || [];
-      const container = document.getElementById('quest-list');
-
-      container.innerHTML = list.map(q => {
-        const isDone = completed.includes(q.id);
-        return `
-          <div onclick="toggleQuest('${q.id}')" class="quest-item cursor-pointer p-3 rounded-xl border flex items-center justify-between gap-3 ${
-            isDone
-              ? 'bg-cyan-950/55 border-cyan-400/70 shadow-[inset_0_0_12px_rgba(0,229,255,0.18)]'
-              : 'bg-slate-950/65 border-cyan-500/25 hover:border-cyan-500/50'
-          }">
-            <div class="flex items-center gap-3">
-              <div class="w-6 h-6 rounded-md flex items-center justify-center border shrink-0 transition ${
-                isDone
-                  ? 'bg-cyan-400 border-cyan-300 text-slate-950 shadow-[0_0_10px_rgba(0,229,255,0.8)]'
-                  : 'border-cyan-500/50 bg-slate-900'
-              }">
-                ${isDone ? '<svg class="w-4 h-4 font-black" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-              </div>
-              <div>
-                <div class="text-xs sm:text-sm font-bold ${isDone ? 'text-cyan-200 line-through opacity-85' : 'text-white'}">${q.title}</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">${q.sub}</div>
-              </div>
-            </div>
-            <span class="text-[10px] font-hud px-2 py-0.5 rounded shrink-0 ${isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'text-slate-500'}">
-              ${isDone ? 'CLEARED' : 'PENDING'}
-            </span>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('quest-progress-badge').textContent = `${completed.length} / ${list.length} 完成`;
-    }
-
-    function renderWaterTracker() {
-      const total = state.waterMl;
-      document.getElementById('water-total-text').textContent = total;
-
-      for (let i = 1; i <= 4; i++) {
-        const cupStart = (i - 1) * 700;
-        const fillAmount = Math.max(0, Math.min(700, total - cupStart));
-        const percent = Math.round((fillAmount / 700) * 100);
-
-        const liquidEl = document.getElementById(`cup-liquid-${i}`);
-        const cupEl = document.getElementById(`cup-${i}`);
-        liquidEl.style.height = `${percent}%`;
-
-        if (percent >= 100) {
-          cupEl.classList.add('border-cyan-300', 'shadow-[0_0_14px_rgba(0,229,255,0.45)]');
-          cupEl.classList.remove('border-cyan-500/40');
-        } else {
-          cupEl.classList.remove('border-cyan-300', 'shadow-[0_0_14px_rgba(0,229,255,0.45)]');
-          cupEl.classList.add('border-cyan-500/40');
-        }
-      }
-
-      const statusTag = document.getElementById('water-status-tag');
-      if (total >= 2800) {
-        statusTag.innerHTML = '<span class="text-cyan-300">⚡ 2800 ml 超額狂暴充能達成！</span>';
-      } else if (total >= 2000) {
-        statusTag.innerHTML = '<span class="text-emerald-400">✔ 淨化藥劑 2000 ml 基準達標！</span>';
-      } else {
-        const remain = 2000 - total;
-        statusTag.innerHTML = `<span class="text-slate-300">⏳ 距離 2000 ml 目標還差 <b class="text-cyan-300">${remain} ml</b></span>`;
-      }
-    }
-
-    function renderSettlementButton() {
-      const btn = document.getElementById('btn-settle-quest');
-      if (state.settledToday) {
-        btn.className = 'w-full py-3.5 px-4 rounded-xl bg-emerald-950/70 border border-emerald-400/60 text-emerald-300 font-bold text-sm tracking-wide flex items-center justify-center gap-2 cursor-default';
-        btn.innerHTML = '<span>✔ 今日任務已結算歸檔（可隨時複製戰報）</span>';
-      } else {
-        btn.className = 'w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 border border-cyan-300 text-white font-black text-sm tracking-wide shadow-[0_0_20px_rgba(0,229,255,0.45)] active:scale-[0.98] transition flex items-center justify-center gap-2';
-        btn.innerHTML = '<span>⚡ 結算今日任務 (+50 EXP & 連擊+1)</span>';
-      }
-    }
-
-    function switchQuestMode(mode) {
-      state.questMode = mode;
-      saveState();
-      renderQuestModule();
-    }
-
-    function toggleQuest(id) {
-      const mode = state.questMode;
-      const list = state.completedQuests[mode];
-      const index = list.indexOf(id);
-      if (index > -1) {
-        list.splice(index, 1);
-      } else {
-        list.push(id);
-      }
-      saveState();
-      renderQuestModule();
-    }
-
-    function toggleCup(cupIndex) {
-      const targetFull = cupIndex * 700;
-      const prevFull = (cupIndex - 1) * 700;
-      if (state.waterMl >= targetFull) {
-        state.waterMl = prevFull;
-      } else {
-        state.waterMl = targetFull;
-      }
-      saveState();
-      renderWaterTracker();
-    }
-
-    function adjustWater(delta) {
-      state.waterMl = Math.max(0, Math.min(4200, state.waterMl + delta));
-      saveState();
-      renderWaterTracker();
-    }
-
-    function logWeight() {
-      const input = document.getElementById('weight-input');
-      const val = parseFloat(input.value);
-      if (isNaN(val) || val < 30 || val > 250) {
-        showToast('請輸入有效的體重數字（例如 75.2）');
-        return;
-      }
-      const rounded = Math.round(val * 10) / 10;
-      state.currentWeight = rounded;
-
-      const now = new Date();
-      const dateStr = `${now.getMonth() + 1}/${now.getDate()}`;
-      state.weightHistory.push({ date: dateStr, weight: rounded });
-      if (state.weightHistory.length > 15) {
-        state.weightHistory.shift();
-      }
-
-      input.value = '';
-      saveState();
-      renderStatusWindow();
-      showToast(`✔ 負重數據已更新為 ${rounded.toFixed(1)} kg`);
-    }
-
-    function allocateStat(statKey) {
-      if (state.unallocatedPoints <= 0) return;
-      state.stats[statKey] += 1;
-      state.unallocatedPoints -= 1;
-      saveState();
-      renderStatusWindow();
-      const names = { str: '力量 (STR)', vit: '體質 (VIT)', agi: '敏捷 (AGI)' };
-      showToast(`▲ ${names[statKey]} 提升至 ${state.stats[statKey]}！`);
-    }
-
-    function grantRewards({ expGain, ptGain, titleUnlock, bannerTitle, bannerSubtitle }) {
-      state.exp += expGain;
-      state.unallocatedPoints += ptGain;
-
-      if (titleUnlock && !state.unlockedTitles.includes(titleUnlock)) {
-        state.unlockedTitles.push(titleUnlock);
-      }
-
-      let leveledUp = false;
-      while (state.exp >= state.maxExp) {
-        state.exp -= state.maxExp;
-        state.level += 1;
-        state.maxExp += 250;
-        leveledUp = true;
-      }
-
-      saveState();
-      renderAll();
-
-      document.getElementById('modal-clear-title').textContent = bannerTitle || 'QUEST CLEARED!';
-      document.getElementById('modal-clear-subtitle').textContent = bannerSubtitle || '任務結算完成！';
-      document.getElementById('modal-reward-exp').textContent = `+${expGain} EXP`;
-      document.getElementById('modal-reward-pt').textContent = `+${ptGain} PT`;
-
-      const titleRow = document.getElementById('modal-title-row');
-      if (titleUnlock) {
-        titleRow.classList.remove('hidden');
-        document.getElementById('modal-unlocked-title').textContent = titleUnlock;
-      } else {
-        titleRow.classList.add('hidden');
-      }
-
-      const levelUpRow = document.getElementById('modal-levelup-row');
-      if (leveledUp) {
-        levelUpRow.classList.remove('hidden');
-        document.getElementById('modal-new-level').textContent = `Lv. ${state.level}`;
-      } else {
-        levelUpRow.classList.add('hidden');
-      }
-
-      const modal = document.getElementById('quest-cleared-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
     function logJogRecord() {
       const minInput = document.getElementById('jog-min-input');
       const secInput = document.getElementById('jog-sec-input');
@@ -2183,6 +2276,7 @@
         state.milestones.jogBestSec = totalSec;
         saveState();
         renderMilestones();
+        renderQuestModule();
         if (totalSec >= 1200 && !state.milestones.jogClaimed) {
           showToast('🎉 突破 20 分鐘大關！請點擊金色按鈕領取里程碑獎勵！');
         } else {
@@ -2230,13 +2324,20 @@
       });
     }
 
+    function getTodayDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
     function settleDailyQuest() {
-      if (state.settledToday) {
+      const todayKey = getTodayDateKey();
+      if (state.settledToday && state.settledDateKey === todayKey) {
         showToast('今日任務已經結算過囉！若要開啟新的一天請點下方重置');
         return;
       }
 
       state.settledToday = true;
+      state.settledDateKey = todayKey;
 
       if (state.milestones.streakDays < 7) {
         state.milestones.streakDays += 1;
@@ -2244,10 +2345,10 @@
 
       grantRewards({
         expGain: 50,
-        ptGain: 1,
+        ptGain: 0,
         titleUnlock: null,
         bannerTitle: 'QUEST CLEARED!',
-        bannerSubtitle: `每日任務結算完成！（連續結界進度：${state.milestones.streakDays}/7 天）`
+        bannerSubtitle: `每日作戰結算完成！（7 日連續結界進度：${state.milestones.streakDays}/7 天）`
       });
     }
 
@@ -2257,60 +2358,110 @@
       modal.classList.remove('flex');
     }
 
-    // 一鍵複製戰報給 Gemini（完整包含囚徒六藝招式與組數進度）
+    // ==========================================
+    // 8. 一鍵複製戰報給 Gemini 系統（固定置頂全存檔快照）
+    // ==========================================
+    function buildCoreSnapshotLines() {
+      const expPct = Math.min(100, Math.round((state.exp / state.maxExp) * 100));
+      const equipped = state.equippedTitle || '《初階覺醒者》';
+      const unlockedStr = (state.unlockedTitles || ['《初階覺醒者》']).join('、');
+
+      return [
+        `=== 【獵人系統全存檔快照】 ===`,
+        `獵人代號：${state.hunterName || '燄紋'}｜階級：E 級獵人｜等級：Lv. ${state.level}`,
+        `經驗值：${state.exp} / ${state.maxExp} EXP (${expPct}%)`,
+        `基礎屬性：STR ${state.stats.str} ｜ VIT ${state.stats.vit} ｜ AGI ${state.stats.agi}（未分配點數：${state.unallocatedPoints}）`,
+        `佩戴稱號：★${equipped}（已解鎖：${unlockedStr}）`,
+        `基準負重：${Number(state.currentWeight).toFixed(1)} kg｜連續結界：${state.milestones.streakDays} 天`
+      ];
+    }
+
+    function copyCoreSnapshotOnly() {
+      const lines = [
+        ...buildCoreSnapshotLines(),
+        `==============================`,
+        `請系統同步以上核心狀態存檔！`
+      ];
+      copyTextFallback(lines.join('\n'));
+      showToast('✔ 核心狀態快照已複製！貼到新對話即可一秒同步');
+    }
+
     function copyReportToGemini() {
-      const now = new Date();
-      const dateStr = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()}`;
       const modeName = state.questMode === 'A' ? '模式 A（標準作戰版）' : '模式 B（低耗能保底版）';
-      const defs = getDynamicQuestDefinitions();
-      const list = defs[state.questMode];
+      const list = QUEST_DEFINITIONS[state.questMode];
       const completedIds = state.completedQuests[state.questMode] || [];
+      const fullCups = Math.floor(state.waterMl / 700);
 
       const questLines = list.map(q => {
-        const mark = completedIds.includes(q.id) ? '✔' : '⬜';
-        return `  ${mark} ${q.title}`;
-      }).join('\n');
+        const mark = completedIds.includes(q.id) ? '✔ [已完成]' : '⬜ [未完成]';
+        return `・${mark} ${q.title}`;
+      });
 
       const jogPct = Math.min(100, Math.round((state.milestones.jogBestSec / 1200) * 100));
-      const titlesStr = state.unlockedTitles.length > 0 ? state.unlockedTitles.join('、') : '無';
+      const streakPct = Math.min(100, Math.round((state.milestones.streakDays / 7) * 100));
 
       const customQuestLines = (state.customQuests || []).map(cq => {
         if (cq.type === 'counter') {
           const pct = Math.min(100, Math.round((cq.current / cq.target) * 100));
-          return `  - [自訂] ${cq.title}：${cq.current}/${cq.target} ${cq.unit || ''}（${pct}%）${cq.claimed ? ' [已破關]' : ''}`;
+          return `・[自訂] ${cq.title}：${cq.current} / ${cq.target} ${cq.unit || ''} (${pct}%)${cq.claimed ? ' [已領獎]' : ''}`;
         }
-        return `  - [自訂] ${cq.title}：${cq.claimed ? '已破關 ✔' : cq.completed ? '已達成（待領獎）' : '進行中'}`;
+        return `・[自訂] ${cq.title}：${cq.claimed ? '100% [已領獎]' : cq.completed ? '100% [待領獎]' : '0% [進行中]'}`;
       });
 
-      const convictLines = CONVICT_SKILLS.map(skill => {
-        const prog = state.convictProgress[skill.id] || { step: 1, sets: 1, reps: 10 };
-        const stObj = skill.steps[prog.step - 1] || skill.steps[0];
-        const unit = stObj.unit || '下';
-        const [upgSets, upgReps] = stObj.upg;
-        const readyTag = prog.step < 10 && prog.sets >= upgSets && prog.reps >= upgReps ? ' ✨[已達升級門檻]' : '';
-        return `  - ${skill.name}：第${prog.step}式（${stObj.name}）｜${prog.sets}組×${prog.reps}${unit}（升級門檻 ${upgSets}×${upgReps}${unit}）${readyTag}`;
+      const convictLines = CONVICT_ARTS_DB.map(art => {
+        const cur = state.convictArts[art.id] || { step: 1, sets: 1, reps: 10 };
+        const stepObj = art.steps[cur.step - 1];
+        const unit = stepObj.isTimedSec ? '秒' : '下';
+        const ready = cur.step < 10 && cur.sets >= stepObj.targetSets && cur.reps >= stepObj.targetReps ? ' [★已達升級門檻]' : '';
+        return `・${art.name}：第 ${cur.step} 式「${stepObj.name}」｜當前紀錄：${cur.sets} 組 × ${cur.reps} ${unit}（門檻 ${stepObj.pro}）${ready}`;
+      });
+
+      const reportLines = [
+        ...buildCoreSnapshotLines(),
+        `----------------------------`,
+        `【今日作戰進度（${modeName}）】`,
+        `・飲水淨化：${state.waterMl} ml（700ml × ${fullCups} 杯${state.waterMl % 700 > 0 ? ` + ${state.waterMl % 700}ml` : ''}）`,
+        ...questLines,
+        state.todayJogLog ? `・今日超慢跑：${formatSecondsToMinSec(state.todayJogLog.sec)}${state.todayJogLog.bpm ? `（${state.todayJogLog.bpm} bpm）` : ''}` : null,
+        `----------------------------`,
+        `【主線與自訂目標進度】`,
+        `・耐力覺醒（20分超慢跑）：${formatSecondsToMinSec(state.milestones.jogBestSec)} / 20 分 00 秒 (${jogPct}%)${state.milestones.jogClaimed ? ' [已領獎]' : ''}`,
+        `・淨化與律動（7日連續結界）：${state.milestones.streakDays} / 7 天 (${streakPct}%)${state.milestones.streakClaimed ? ' [已領獎]' : ''}`,
+        ...customQuestLines,
+        `----------------------------`,
+        `【囚徒健身六藝當前段位】`,
+        ...convictLines,
+        `==============================`,
+        `請系統同步以上存檔並核對今日戰果！`
+      ].filter(Boolean);
+
+      copyTextFallback(reportLines.join('\n'));
+      showToast('✔ 全存檔快照戰報已複製！可直接貼回 Gemini');
+    }
+        return `  - [自訂] ${cq.title}：${cq.claimed ? '已破關 ✔' : cq.completed ? '已達成（待領獎）' : '進行中'}`;
       });
 
       const reportText = [
         `【獵人系統同步戰報｜${dateStr}】`,
-        `• 訓練模式：${modeName}`,
-        `• 任務完成度（${completedIds.length}/${list.length}）：`,
-        questLines,
-        `• 淨化藥劑（飲水）：${state.waterMl} ml`,
+        `• 獵人狀態：${state.hunterName}｜Lv.${state.level}（${state.exp}/${state.maxExp} EXP）｜稱號：${state.equippedTitle || titlesStr}`,
+        `• 核心屬性：STR ${state.stats.str} / VIT ${state.stats.vit} / AGI ${state.stats.agi}（未分配點數：${state.unallocatedPoints}）`,
         `• 當前負重（體重）：${Number(state.currentWeight).toFixed(1)} kg`,
+        `• 訓練模式：${modeName}`,
+        `• 今日作戰完成度（${completedIds.length}/${list.length}）：`,
+        questLines,
+        state.todayJogLog ? `• 今日超慢跑紀錄：${formatSecondsToMinSec(state.todayJogLog.sec)}${state.todayJogLog.bpm ? `（${state.todayJogLog.bpm} bpm）` : ''}` : null,
+        `• 淨化藥劑（飲水）：${state.waterMl} / 2800 ml`,
         `• 囚徒健身六藝進度：`,
-        ...convictLines,
+        convictLines,
         `• 主線與自訂里程碑進度：`,
         `  - 耐力覺醒（20分超慢跑）：最高 ${formatSecondsToMinSec(state.milestones.jogBestSec)}（${jogPct}%）${state.milestones.jogClaimed ? ' [已領獎]' : ''}`,
         `  - 7 日連續結界：${state.milestones.streakDays} / 7 天${state.milestones.streakClaimed ? ' [已領獎]' : ''}`,
         ...customQuestLines,
-        `• 面板狀態：Lv.${state.level}（${state.exp}/${state.maxExp} EXP）｜STR ${state.stats.str} / VIT ${state.stats.vit} / AGI ${state.stats.agi}（未分配點數：${state.unallocatedPoints}）`,
-        `• 佩戴稱號：${state.equippedTitle}（持有：${titlesStr}）`,
         `請系統協助核對今日戰果！`
-      ].join('\n');
+      ].filter(Boolean).join('\n');
 
       copyTextFallback(reportText);
-      showToast('✔ 戰報（含囚徒六藝與目標進度）已複製！可直接貼回 Gemini');
+      showToast('✔ 完整戰報（含囚徒六藝與目標進度）已複製！可直接貼回 Gemini');
     }
 
     function copyTextFallback(text) {
@@ -2328,6 +2479,9 @@
       document.body.removeChild(textarea);
     }
 
+    // ==========================================
+    // 9. 新的一天重置與純文字存檔碼備份/還原
+    // ==========================================
     function confirmNewDayReset() {
       openSettingsModal();
       document.getElementById('new-day-confirm-box').classList.remove('hidden');
@@ -2340,12 +2494,14 @@
     function executeNewDayReset() {
       state.completedQuests = { A: [], B: [] };
       state.waterMl = 0;
+      state.todayJogLog = null;
       state.settledToday = false;
+      state.settledDateKey = '';
       saveState();
       renderAll();
       cancelNewDayReset();
       closeSettingsModal();
-      showToast('🌅 新的一天已開啟！每日任務與水杯已重置');
+      showToast('🌅 新的一天已開啟！今日任務與水杯已重置');
     }
 
     function openSettingsModal() {
@@ -2361,34 +2517,49 @@
       document.getElementById('new-day-confirm-box').classList.add('hidden');
     }
 
+    // 純文字存檔碼匯出（Base64 封裝，方便貼在手機記事本）
+    function exportTextSaveCode() {
+      try {
+        const jsonStr = JSON.stringify(state);
+        const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+        const saveCode = `HUNTER_SAVE::${encoded}`;
+        copyTextFallback(saveCode);
+        showToast('✔ 純文字存檔碼已複製！可貼在記事本保存');
+      } catch (e) {
+        showToast('⚠️ 產生純文字存檔碼失敗');
+      }
+    }
+
     function exportSaveData() {
       const jsonStr = JSON.stringify(state);
       copyTextFallback(jsonStr);
-      showToast('✔ 系統存檔 JSON 已複製到剪貼簿！');
-    }
-
-    function toggleImportBox() {
-      document.getElementById('import-box').classList.toggle('hidden');
+      showToast('✔ 原始 JSON 存檔已複製到剪貼簿！');
     }
 
     function importSaveData() {
       try {
-        const raw = document.getElementById('import-json-input').value.trim();
-        if (!raw) return;
+        let raw = document.getElementById('import-json-input').value.trim();
+        if (!raw) {
+          showToast('請先貼上純文字存檔碼或 JSON 代碼');
+          return;
+        }
+        if (raw.startsWith('HUNTER_SAVE::')) {
+          const base64Part = raw.replace('HUNTER_SAVE::', '').trim();
+          raw = decodeURIComponent(escape(atob(base64Part)));
+        }
         const parsed = JSON.parse(raw);
         if (typeof parsed.level !== 'number' || !parsed.stats) {
           showToast('⚠️ 存檔格式不正確，請確認代碼完整');
           return;
         }
-        state = { ...DEFAULT_STATE, ...parsed };
-        saveState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        state = loadState();
         renderAll();
         document.getElementById('import-json-input').value = '';
-        document.getElementById('import-box').classList.add('hidden');
         closeSettingsModal();
-        showToast('✔ 系統存檔已成功還原！');
+        showToast('✔ 系統存檔已成功覆寫還原！');
       } catch (e) {
-        showToast('⚠️ JSON 解析失敗，請檢查貼上的內容');
+        showToast('⚠️ 存檔解析失敗，請檢查貼上的代碼是否完整');
       }
     }
 
@@ -2403,7 +2574,7 @@
       toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2800);
+      }, 3000);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
