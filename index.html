@@ -227,7 +227,7 @@
         <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
-        <span>桌布 / 備份</span>
+        <span>桌布 / 備份 / 校正</span>
       </button>
     </div>
   </header>
@@ -366,14 +366,18 @@
         </div>
 
         <!-- 模式切換開關 -->
-        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/90 border border-cyan-500/30 mb-3.5">
-          <button type="button" id="mode-btn-A" onclick="switchQuestMode('A')" class="py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.25)]">
-            <span>模式 A：標準作戰版</span>
-            <span class="text-[10px] font-normal opacity-80">囚徒初級 + 微散步 + 心肺</span>
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-950/90 border border-cyan-500/30 mb-3.5">
+          <button type="button" id="mode-btn-A" onclick="switchQuestMode('A')" class="py-2 px-1.5 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.25)]">
+            <span>模式 A：標準</span>
+            <span class="text-[9px] font-normal opacity-80">囚徒初級+心肺</span>
           </button>
-          <button type="button" id="mode-btn-B" onclick="switchQuestMode('B')" class="py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent">
-            <span>模式 B：低耗能保底版</span>
-            <span class="text-[10px] font-normal opacity-80">10×1 極簡防中斷啟動</span>
+          <button type="button" id="mode-btn-B" onclick="switchQuestMode('B')" class="py-2 px-1.5 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent">
+            <span>模式 B：保底</span>
+            <span class="text-[9px] font-normal opacity-80">10×1 極簡啟動</span>
+          </button>
+          <button type="button" id="mode-btn-R" onclick="switchQuestMode('R')" class="py-2 px-1.5 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent">
+            <span>主動休整日</span>
+            <span class="text-[9px] font-normal opacity-80">Rest Day 修復</span>
           </button>
         </div>
 
@@ -824,14 +828,70 @@
     <div class="system-panel hud-corner max-w-md w-full p-5 space-y-4 max-h-[92dvh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-cyan-500/30 pb-2.5">
         <div>
-          <span class="text-[10px] font-hud text-cyan-400">CUSTOMIZATION & BACKUP</span>
-          <h3 class="text-base font-black text-white">背景桌布與系統存檔管理</h3>
+          <span class="text-[10px] font-hud text-cyan-400">CUSTOMIZATION & CALIBRATION</span>
+          <h3 class="text-base font-black text-white">背景桌布、數值校正與存檔管理</h3>
         </div>
         <button type="button" onclick="closeSettingsModal()" class="p-2 rounded-lg text-slate-400 hover:text-white bg-slate-900 border border-slate-700">✕</button>
       </div>
 
+      <!-- 0. 手動校正狀態數值與 2026/12/8 封存基準同步 -->
+      <div class="space-y-2.5 bg-slate-950/75 p-3.5 rounded-xl border border-amber-400/40">
+        <div class="flex items-center justify-between">
+          <label class="block text-xs font-black text-amber-300">0. 手動校正獵人狀態數值</label>
+          <button type="button" onclick="requestSyncDec8Archive()" class="px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-200 text-[10px] font-bold active:scale-95 transition">
+            同步 2026/12/8 封存版
+          </button>
+        </div>
+
+        <div id="sync-dec8-confirm-box" class="hidden p-2.5 rounded-lg bg-amber-950/80 border border-amber-400/60 space-y-2 text-xs">
+          <p class="text-amber-200 font-bold">將等級、EXP、屬性、連續結界與飲水覆蓋為「2026/12/8 最終戰況封存版」（Lv.1｜280/500 EXP｜STR 16｜連續結界 2/7 天｜2100ml）？</p>
+          <div class="flex gap-2">
+            <button type="button" onclick="executeSyncDec8Archive()" class="flex-1 py-1.5 rounded bg-amber-500 text-slate-950 font-black">確認覆蓋同步</button>
+            <button type="button" onclick="cancelSyncDec8Archive()" class="px-3 py-1.5 rounded bg-slate-900 text-slate-300">取消</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">等級 (Lv.)</label>
+            <input id="cal-level" type="number" min="1" max="999" class="w-full px-2 py-1.5 rounded-lg bg-slate-900 border border-cyan-500/40 text-white font-hud text-center focus:outline-none focus:border-cyan-300" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">當前 EXP</label>
+            <input id="cal-exp" type="number" min="0" max="99999" class="w-full px-2 py-1.5 rounded-lg bg-slate-900 border border-cyan-500/40 text-cyan-300 font-hud text-center focus:outline-none focus:border-cyan-300" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">可用點數</label>
+            <input id="cal-points" type="number" min="0" max="999" class="w-full px-2 py-1.5 rounded-lg bg-slate-900 border border-cyan-500/40 text-amber-300 font-hud text-center focus:outline-none focus:border-cyan-300" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">力量 STR</label>
+            <input id="cal-str" type="number" min="1" max="999" class="w-full px-2 py-1.5 rounded-lg bg-slate-900 border border-cyan-500/40 text-white font-hud text-center focus:outline-none focus:border-cyan-300" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">體質 VIT</label>
+            <input id="cal-vit" type="number" min="1" max="999" class="w-full px-2 py-1.5 rounded-lg bg-slate-900 border border-cyan-500/40 text-white font-hud text-center focus:outline-none focus:border-cyan-300" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">敏捷 AGI</label>
+            <input id="cal-agi" type="number" min="1" max="999" class="w-full px-2 py-1.5 rounded-lg bg-slate-900 border border-cyan-500/40 text-white font-hud text-center focus:outline-none focus:border-cyan-300" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="text-[11px] text-slate-300">連續結界：</span>
+            <input id="cal-streak" type="number" min="0" max="7" class="w-12 px-1.5 py-1.5 rounded-lg bg-slate-900 border border-cyan-500/40 text-white font-hud text-center focus:outline-none focus:border-cyan-300" />
+            <span class="text-[11px] text-slate-400">/ 7 天</span>
+          </div>
+          <button type="button" onclick="applyManualCalibration()" class="px-3.5 py-2 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400 text-cyan-200 text-xs font-black active:scale-95 transition">
+            ✔ 套用校正
+          </button>
+        </div>
+      </div>
+
       <!-- 1. 自訂背景桌布 -->
-      <div class="space-y-2.5">
+      <div class="space-y-2.5 pt-2 border-t border-cyan-500/25">
         <label class="block text-xs font-bold text-cyan-200">1. 自訂手機相簿背景桌布</label>
         <div class="flex items-center gap-2">
           <label class="flex-1 py-2.5 px-3 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-200 text-xs font-bold text-center cursor-pointer transition">
@@ -1020,17 +1080,22 @@
         { id: 'b1', title: '囚徒六藝極簡啟動（任選 1 項 1 組 × 10 下）', sub: '低耗能防中斷啟動，維持神經肌肉連結即可過關' },
         { id: 'b2', title: '飯後散步 5 分鐘', sub: '餐後輕度下肢活動，阻斷脂肪囤積' },
         { id: 'b3', title: '工位 / 睡前微量伸展（10×1 保底）', sub: '肩頸、髖屈肌與脊椎放鬆，解除久坐緊繃' }
+      ],
+      R: [
+        { id: 'r1', title: '代謝達標＋主動休整（Rest Day 肌肉超補償修復）', sub: '讓肌腱與神經系統充分修復，無懲罰、不倒扣' },
+        { id: 'r2', title: '飲水淨化達 2000 ml 基礎代謝線（目標 2100+ ml）', sub: '維持全身水分循環與燃脂代謝引擎運轉' },
+        { id: 'r3', title: '輕度關節活動與深呼吸放鬆（5 分鐘）', sub: '解除肩頸與下背緊繃，為明日訓練蓄滿精力' }
       ]
     };
 
     const DEFAULT_STATE = {
       hunterName: '燄紋',
       level: 1,
-      exp: 200,
+      exp: 280,
       maxExp: 500,
       unallocatedPoints: 0,
       stats: {
-        str: 15,
+        str: 16,
         vit: 11,
         agi: 11
       },
@@ -1040,7 +1105,7 @@
       milestones: {
         jogBestSec: 804, // 13分24秒 = 804秒 (67%)
         jogClaimed: false,
-        streakDays: 1,   // 目前 1 / 7 天
+        streakDays: 2,   // 2026/12/8 封存版：連續結界 2 / 7 天
         streakClaimed: false
       },
       convictArts: {
@@ -1053,15 +1118,16 @@
       },
       currentWeight: 75.3,
       weightHistory: [
-        { date: '基準校準', weight: 75.3 }
+        { date: '12/8封存', weight: 75.3 }
       ],
-      questMode: 'A',
+      questMode: 'R',
       completedQuests: {
         A: [],
-        B: []
+        B: [],
+        R: ['r1', 'r2', 'r3']
       },
       todayJogLog: null,
-      waterMl: 0,
+      waterMl: 2100,
       settledToday: false,
       settledDateKey: '',
       dimmerOpacity: 78
@@ -1109,7 +1175,8 @@
           weightHistory: Array.isArray(parsed.weightHistory) && parsed.weightHistory.length > 0 ? parsed.weightHistory : DEFAULT_STATE.weightHistory,
           completedQuests: {
             A: (parsed.completedQuests && Array.isArray(parsed.completedQuests.A)) ? parsed.completedQuests.A : [],
-            B: (parsed.completedQuests && Array.isArray(parsed.completedQuests.B)) ? parsed.completedQuests.B : []
+            B: (parsed.completedQuests && Array.isArray(parsed.completedQuests.B)) ? parsed.completedQuests.B : [],
+            R: (parsed.completedQuests && Array.isArray(parsed.completedQuests.R)) ? parsed.completedQuests.R : []
           }
         };
       } catch (e) {
@@ -1348,19 +1415,20 @@
     // 4. TAB 1：每日作戰與飲水渲染邏輯
     // ==========================================
     function renderQuestModule() {
-      const mode = state.questMode;
+      const mode = state.questMode || 'A';
       const btnA = document.getElementById('mode-btn-A');
       const btnB = document.getElementById('mode-btn-B');
+      const btnR = document.getElementById('mode-btn-R');
 
-      if (mode === 'A') {
-        btnA.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.25)]';
-        btnB.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent';
-      } else {
-        btnB.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.25)]';
-        btnA.className = 'py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent';
-      }
+      const activeClass = 'py-2 px-1.5 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-[0_0_12px_rgba(0,229,255,0.25)]';
+      const activeRestClass = 'py-2 px-1.5 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center bg-emerald-500/25 border border-emerald-400 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.25)]';
+      const inactiveClass = 'py-2 px-1.5 rounded-lg text-xs font-bold transition flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 border border-transparent';
 
-      const list = QUEST_DEFINITIONS[mode];
+      btnA.className = mode === 'A' ? activeClass : inactiveClass;
+      btnB.className = mode === 'B' ? activeClass : inactiveClass;
+      btnR.className = mode === 'R' ? activeRestClass : inactiveClass;
+
+      const list = QUEST_DEFINITIONS[mode] || QUEST_DEFINITIONS.A;
       const completed = state.completedQuests[mode] || [];
       const container = document.getElementById('quest-list');
 
@@ -1371,7 +1439,7 @@
 
       container.innerHTML = list.map((q, idx) => {
         const isDone = completed.includes(q.id);
-        const dynamicSub = idx === 0
+        const dynamicSub = (idx === 0 && mode !== 'R')
           ? `${q.sub}｜當前：${activeArtsSummary} 等`
           : q.sub;
         return `
@@ -2407,8 +2475,13 @@
     }
 
     function copyReportToGemini() {
-      const modeName = state.questMode === 'A' ? '模式 A（標準作戰版）' : '模式 B（低耗能保底版）';
-      const list = QUEST_DEFINITIONS[state.questMode];
+      const modeNames = {
+        A: '模式 A（標準作戰版）',
+        B: '模式 B（低耗能保底版）',
+        R: '主動休整日（Rest Day｜無懲罰不倒扣）'
+      };
+      const modeName = modeNames[state.questMode] || '模式 A（標準作戰版）';
+      const list = QUEST_DEFINITIONS[state.questMode] || QUEST_DEFINITIONS.A;
       const completedIds = state.completedQuests[state.questMode] || [];
       const fullCups = Math.floor(state.waterMl / 700);
 
@@ -2488,7 +2561,7 @@
     }
 
     function executeNewDayReset() {
-      state.completedQuests = { A: [], B: [] };
+      state.completedQuests = { A: [], B: [], R: [] };
       state.waterMl = 0;
       state.todayJogLog = null;
       state.settledToday = false;
@@ -2498,6 +2571,85 @@
       cancelNewDayReset();
       closeSettingsModal();
       showToast('🌅 新的一天已開啟！今日任務與水杯已重置');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('cal-level').value = state.level;
+      document.getElementById('cal-exp').value = state.exp;
+      document.getElementById('cal-points').value = state.unallocatedPoints;
+      document.getElementById('cal-str').value = state.stats.str;
+      document.getElementById('cal-vit').value = state.stats.vit;
+      document.getElementById('cal-agi').value = state.stats.agi;
+      document.getElementById('cal-streak').value = state.milestones.streakDays;
+
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('new-day-confirm-box').classList.add('hidden');
+      document.getElementById('sync-dec8-confirm-box').classList.add('hidden');
+    }
+
+    function applyManualCalibration() {
+      const lv = Math.max(1, parseInt(document.getElementById('cal-level').value, 10) || 1);
+      const exp = Math.max(0, parseInt(document.getElementById('cal-exp').value, 10) || 0);
+      const pts = Math.max(0, parseInt(document.getElementById('cal-points').value, 10) || 0);
+      const str = Math.max(1, parseInt(document.getElementById('cal-str').value, 10) || 1);
+      const vit = Math.max(1, parseInt(document.getElementById('cal-vit').value, 10) || 1);
+      const agi = Math.max(1, parseInt(document.getElementById('cal-agi').value, 10) || 1);
+      const streak = Math.max(0, Math.min(7, parseInt(document.getElementById('cal-streak').value, 10) || 0));
+
+      state.level = lv;
+      state.maxExp = 500 + (lv - 1) * 250;
+      state.exp = exp;
+      state.unallocatedPoints = pts;
+      state.stats.str = str;
+      state.stats.vit = vit;
+      state.stats.agi = agi;
+      state.milestones.streakDays = streak;
+
+      saveState();
+      renderAll();
+      closeSettingsModal();
+      showToast(`✔ 狀態已手動校正：Lv.${lv} (${exp}/${state.maxExp} EXP)｜STR ${str}`);
+    }
+
+    function requestSyncDec8Archive() {
+      document.getElementById('sync-dec8-confirm-box').classList.remove('hidden');
+    }
+
+    function cancelSyncDec8Archive() {
+      document.getElementById('sync-dec8-confirm-box').classList.add('hidden');
+    }
+
+    function executeSyncDec8Archive() {
+      state.hunterName = '燄紋';
+      state.level = 1;
+      state.exp = 280;
+      state.maxExp = 500;
+      state.unallocatedPoints = 0;
+      state.stats = { str: 16, vit: 11, agi: 11 };
+      if (!state.unlockedTitles.includes('《初階覺醒者》')) {
+        state.unlockedTitles.unshift('《初階覺醒者》');
+      }
+      state.equippedTitle = '《初階覺醒者》';
+      state.currentWeight = 75.3;
+      state.milestones.streakDays = 2;
+      state.milestones.jogBestSec = Math.max(804, state.milestones.jogBestSec || 804);
+      state.waterMl = 2100;
+      state.questMode = 'R';
+      state.completedQuests.R = ['r1', 'r2', 'r3'];
+
+      saveState();
+      renderAll();
+      cancelSyncDec8Archive();
+      closeSettingsModal();
+      showToast('⚡ 已同步 2026/12/8 最終戰況封存基準！');
     }
 
     function openSettingsModal() {
